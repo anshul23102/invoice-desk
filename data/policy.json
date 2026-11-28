@@ -1,0 +1,18 @@
+{
+  "arithmetic_rounding_tolerance": "1.00",
+  "overspend_tolerance": "0.00",
+  "tax_rate_default": "0.18",
+  "buyer_legal_name": "Hexa Retail Pvt Ltd",
+  "buyer_gstin": "29AAJCH4821K1Z7",
+  "required_fields": [
+    "vendor",
+    "invoice_number",
+    "invoice_date",
+    "currency",
+    "subtotal_or_taxable",
+    "total"
+  ],
+  "currency_rule": "invoice currency must equal PO currency",
+  "bank_change_rule": "any bank details differing from vendor master -> review (verify out of band)",
+  "pa_rule": "payment is never released by the system; it proposes and reserves only"
+}

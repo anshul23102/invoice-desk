@@ -1,0 +1,16 @@
+{
+  "note": "Reset the ledger from data/ledger_seed.json before each full run.",
+  "independent": "every file except those listed in sequences / concurrent",
+  "sequences": [
+    [
+      "S01_clean_clearance__*",
+      "S02_over_balance_scan__*"
+    ]
+  ],
+  "concurrent": [
+    [
+      "S18a_concurrent_split_a__digital.pdf",
+      "S18b_concurrent_split_b__digital.pdf"
+    ]
+  ]
+}

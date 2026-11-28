@@ -1,0 +1,213 @@
+[
+  {
+    "vendor_id": "V001",
+    "name": "Nimbus Cloud Consulting Pvt Ltd",
+    "aliases": [
+      "Nimbus Cloud",
+      "Nimbus Consulting"
+    ],
+    "address": "3rd Floor, Magarpatta City, Pune 411013",
+    "gstin": "27AABCN1234F1Z5",
+    "bank": {
+      "bank_name": "HDFC Bank",
+      "account_no": "50200012345021",
+      "ifsc": "HDFC0001234"
+    },
+    "status": "approved",
+    "default_currency": "INR"
+  },
+  {
+    "vendor_id": "V002",
+    "name": "Orchid Staffing Solutions LLP",
+    "aliases": [
+      "Orchid Staffing"
+    ],
+    "address": "Plot 52, Madhapur, Hyderabad 500081",
+    "gstin": "36AAFFO5521M1Z2",
+    "bank": {
+      "bank_name": "ICICI Bank",
+      "account_no": "000405012877",
+      "ifsc": "ICIC0000004"
+    },
+    "status": "approved",
+    "default_currency": "INR"
+  },
+  {
+    "vendor_id": "V003",
+    "name": "Kaveri Facility Services Pvt Ltd",
+    "aliases": [
+      "Kaveri Facility",
+      "KFS"
+    ],
+    "address": "12, Guindy Industrial Estate, Chennai 600032",
+    "gstin": "33AACCK7812P1Z9",
+    "bank": {
+      "bank_name": "State Bank of India",
+      "account_no": "33218900452",
+      "ifsc": "SBIN0001121"
+    },
+    "status": "approved",
+    "default_currency": "INR"
+  },
+  {
+    "vendor_id": "V004",
+    "name": "Brightline Design Studio",
+    "aliases": [
+      "Brightline Studio"
+    ],
+    "address": "Unit 7, Lower Parel, Mumbai 400013",
+    "gstin": "27AAGFB3310R1Z1",
+    "bank": {
+      "bank_name": "Axis Bank",
+      "account_no": "917020045511233",
+      "ifsc": "UTIB0000331"
+    },
+    "status": "approved",
+    "default_currency": "INR"
+  },
+  {
+    "vendor_id": "V005",
+    "name": "Sahyadri Logistics Pvt Ltd",
+    "aliases": [
+      "Sahyadri Logistics"
+    ],
+    "address": "Gat 220, Chakan MIDC, Pune 410501",
+    "gstin": "27AAECS9043L1Z6",
+    "bank": {
+      "bank_name": "Kotak Mahindra Bank",
+      "account_no": "7711234509",
+      "ifsc": "KKBK0000761"
+    },
+    "status": "approved",
+    "default_currency": "INR"
+  },
+  {
+    "vendor_id": "V006",
+    "name": "Meridian Legal Associates",
+    "aliases": [
+      "Meridian Legal"
+    ],
+    "address": "B-14, Connaught Place, New Delhi 110001",
+    "gstin": "07AAIFM2284Q1Z3",
+    "bank": {
+      "bank_name": "HDFC Bank",
+      "account_no": "50100234455671",
+      "ifsc": "HDFC0000088"
+    },
+    "status": "approved",
+    "default_currency": "INR"
+  },
+  {
+    "vendor_id": "V007",
+    "name": "Tarang Software Labs Pvt Ltd",
+    "aliases": [
+      "Tarang Labs",
+      "Tarang Software"
+    ],
+    "address": "88, Indiranagar 100ft Road, Bengaluru 560038",
+    "gstin": "29AAHCT6602N1Z8",
+    "bank": {
+      "bank_name": "ICICI Bank",
+      "account_no": "628105500231",
+      "ifsc": "ICIC0006281"
+    },
+    "status": "approved",
+    "default_currency": "INR"
+  },
+  {
+    "vendor_id": "V008",
+    "name": "Atlas Print & Packaging",
+    "aliases": [
+      "Atlas Print"
+    ],
+    "address": "Survey 41, Naroda GIDC, Ahmedabad 382330",
+    "gstin": "24AABFA1109C1Z4",
+    "bank": {
+      "bank_name": "Bank of Baroda",
+      "account_no": "29780200004517",
+      "ifsc": "BARB0NARODA"
+    },
+    "status": "approved",
+    "default_currency": "INR"
+  },
+  {
+    "vendor_id": "V009",
+    "name": "GreenLeaf Catering Co.",
+    "aliases": [
+      "Greenleaf Catering Co"
+    ],
+    "address": "27, Residency Road, Bengaluru 560025",
+    "gstin": "29AAFFG4410D1Z0",
+    "bank": {
+      "bank_name": "Yes Bank",
+      "account_no": "004563100012987",
+      "ifsc": "YESB0000045"
+    },
+    "status": "approved",
+    "default_currency": "INR"
+  },
+  {
+    "vendor_id": "V010",
+    "name": "GreenLeaf Caterers Pvt Ltd",
+    "aliases": [
+      "Greenleaf Caterers"
+    ],
+    "address": "5, Vijayanagar, Mysuru 570017",
+    "gstin": "29AAGCG8830E1Z5",
+    "bank": {
+      "bank_name": "Canara Bank",
+      "account_no": "1156101004432",
+      "ifsc": "CNRB0001156"
+    },
+    "status": "approved",
+    "default_currency": "INR"
+  },
+  {
+    "vendor_id": "V011",
+    "name": "Zenith Global Software Inc",
+    "aliases": [
+      "Zenith Global"
+    ],
+    "address": "701 Brazos St, Austin, TX 78701, USA",
+    "gstin": "",
+    "bank": {
+      "bank_name": "Silicon Valley Bank",
+      "account_no": "3300881245",
+      "ifsc": "SVBKUS6S"
+    },
+    "status": "approved",
+    "default_currency": "USD"
+  },
+  {
+    "vendor_id": "V013",
+    "name": "Alpina Maschinenbau GmbH",
+    "aliases": [
+      "Alpina Maschinenbau"
+    ],
+    "address": "Hauptstrasse 12, 70173 Stuttgart, Germany",
+    "gstin": "",
+    "bank": {
+      "bank_name": "Deutsche Bank",
+      "account_no": "DE89370400440532013000",
+      "ifsc": "COBADEFF370"
+    },
+    "status": "approved",
+    "default_currency": "EUR"
+  },
+  {
+    "vendor_id": "V012",
+    "name": "Vertex Marketing Services",
+    "aliases": [
+      "Vertex Marketing"
+    ],
+    "address": "Sector 18, Gurugram 122015",
+    "gstin": "06AAHFV7741B1Z6",
+    "bank": {
+      "bank_name": "IDFC First Bank",
+      "account_no": "10045561203",
+      "ifsc": "IDFB0020101"
+    },
+    "status": "blocked",
+    "default_currency": "INR"
+  }
+]

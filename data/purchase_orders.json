@@ -1,0 +1,706 @@
+[
+  {
+    "po_number": "PO-104",
+    "vendor_id": "V001",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Cloud migration consulting",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-105",
+    "vendor_id": "V002",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Contract developers - monthly",
+        "uom": "dev-month",
+        "qty": "12",
+        "unit_price": "75000",
+        "authorized_pretax": "900000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-106",
+    "vendor_id": "V002",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Recruitment fees",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "50000",
+        "authorized_pretax": "50000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-107",
+    "vendor_id": "V005",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Freight per shipment",
+        "uom": "shipment",
+        "qty": "50",
+        "unit_price": "4000",
+        "authorized_pretax": "200000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-108",
+    "vendor_id": "V004",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Brand identity design - fixed fee",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "120000",
+        "authorized_pretax": "120000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-109",
+    "vendor_id": "V007",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Managed application maintenance",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "80000",
+        "authorized_pretax": "80000.00"
+      },
+      {
+        "line_no": 2,
+        "description": "Application support retainer",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "80000",
+        "authorized_pretax": "80000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-110",
+    "vendor_id": "V006",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Legal retainer - FY26 H2",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "60000",
+        "authorized_pretax": "60000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-111",
+    "vendor_id": "V003",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Facility maintenance services",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-112",
+    "vendor_id": "V008",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Corrugated shipping boxes",
+        "uom": "pcs",
+        "qty": "2000",
+        "unit_price": "25",
+        "authorized_pretax": "50000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-113",
+    "vendor_id": "V003",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Housekeeping services",
+        "uom": "month",
+        "qty": "1",
+        "unit_price": "45000",
+        "authorized_pretax": "45000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-114",
+    "vendor_id": "V008",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Printed packaging boxes",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "15000",
+        "authorized_pretax": "15000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-115",
+    "vendor_id": "V007",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Software development - time and materials",
+        "uom": "hour",
+        "qty": "200",
+        "unit_price": "2000",
+        "authorized_pretax": "400000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-116",
+    "vendor_id": "V011",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Software licence renewal",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "200000",
+        "authorized_pretax": "200000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-117",
+    "vendor_id": "V012",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Digital campaign management",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "75000",
+        "authorized_pretax": "75000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-118",
+    "vendor_id": "V007",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Mobile app enhancements",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "90000",
+        "authorized_pretax": "90000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-119",
+    "vendor_id": "V009",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Catering - Q4 event",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "40000",
+        "authorized_pretax": "40000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-120",
+    "vendor_id": "V009",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Catering - Q1 event",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "40000",
+        "authorized_pretax": "40000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-121",
+    "vendor_id": "V003",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Housekeeping annual contract",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "120000",
+        "authorized_pretax": "120000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-122",
+    "vendor_id": "V004",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Photography package",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-123",
+    "vendor_id": "V006",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Contract review services",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "80000",
+        "authorized_pretax": "80000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-140",
+    "vendor_id": "V001",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Cloud operations services",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "300000",
+        "authorized_pretax": "300000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-141",
+    "vendor_id": "V011",
+    "currency": "USD",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Software support services",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "5000",
+        "authorized_pretax": "5000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-142",
+    "vendor_id": "V007",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Annual maintenance contract - servers",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "120000",
+        "authorized_pretax": "120000.00"
+      },
+      {
+        "line_no": 2,
+        "description": "On-site engineer support",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "60000",
+        "authorized_pretax": "60000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-143",
+    "vendor_id": "V013",
+    "currency": "EUR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Spare parts consignment",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "2500",
+        "authorized_pretax": "2500.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-144",
+    "vendor_id": "V001",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Penetration testing",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-145",
+    "vendor_id": "V006",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Advisory services",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "150000",
+        "authorized_pretax": "150000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-146",
+    "vendor_id": "V003",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Housekeeping services - whole rupee",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-147",
+    "vendor_id": "V004",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Design retainer",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-148",
+    "vendor_id": "V004",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Photography retainer",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-149",
+    "vendor_id": "V001",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Network services",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-150",
+    "vendor_id": "V005",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Freight services",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-151",
+    "vendor_id": "V002",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Contract developers",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "200000",
+        "authorized_pretax": "200000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-130",
+    "vendor_id": "V003",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Housekeeping services",
+        "uom": "month",
+        "qty": "6",
+        "unit_price": "45000",
+        "authorized_pretax": "270000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-131",
+    "vendor_id": "V004",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "UI design sprints",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "150000",
+        "authorized_pretax": "150000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-132",
+    "vendor_id": "V006",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Legal retainer",
+        "uom": "month",
+        "qty": "3",
+        "unit_price": "60000",
+        "authorized_pretax": "180000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-133",
+    "vendor_id": "V005",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Freight per shipment",
+        "uom": "shipment",
+        "qty": "50",
+        "unit_price": "4000",
+        "authorized_pretax": "200000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-134",
+    "vendor_id": "V007",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "API integration work",
+        "uom": "hour",
+        "qty": "150",
+        "unit_price": "2000",
+        "authorized_pretax": "300000.00"
+      },
+      {
+        "line_no": 2,
+        "description": "QA support",
+        "uom": "hour",
+        "qty": "60",
+        "unit_price": "1500",
+        "authorized_pretax": "90000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-135",
+    "vendor_id": "V008",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Printed brochures A4",
+        "uom": "pcs",
+        "qty": "6000",
+        "unit_price": "12",
+        "authorized_pretax": "72000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-136",
+    "vendor_id": "V002",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Contract developer - monthly",
+        "uom": "month",
+        "qty": "6",
+        "unit_price": "120000",
+        "authorized_pretax": "720000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-137",
+    "vendor_id": "V001",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Security assessment",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  }
+]

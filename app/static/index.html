@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Invoice Desk</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span>Invoice Desk</a>
+  <nav id="nav" aria-label="Main">
+    <a href="#/" data-r="">Process</a>
+    <a href="#/runs" data-r="runs">Runs</a>
+    <a href="#/review" data-r="review">Review queue <span id="qcount" class="badge" hidden></span></a>
+    <a href="#/ledger" data-r="ledger">PO ledger</a>
+    <a href="#/rules" data-r="rules">Rules</a>
+    <a href="#/about" data-r="about">How it works</a>
+    <a href="#/integrate" data-r="integrate">Integrate</a>
+  </nav>
+  <div class="actions">
+    <div class="statuswrap"><button id="status" class="status" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="statuspop"><span class="dot2 idle" id="sdot" aria-hidden="true"></span><span id="slabel">AI…</span></button>
+      <div id="statuspop" class="statuspop" role="dialog" aria-label="System status" hidden></div></div>
+    <a class="btn primary cta" href="#/">New invoice</a>
+  </div>
+</header>
+<div id="notice" class="notice" hidden></div>
+<main id="view" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="sr" class="sr-only" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

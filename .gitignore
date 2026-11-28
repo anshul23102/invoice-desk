@@ -1,0 +1,16 @@
+.env
+.venv/
+.venv313/
+.claude/
+.impeccable/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.db
+*.db-*
+eval_*_up/
+eval_uploads/
+eval_results.json
+uploads/
+app/ocr/vision_ocr
+deploy/

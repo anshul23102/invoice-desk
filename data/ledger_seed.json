@@ -1,0 +1,50 @@
+[
+  {
+    "vendor_id": "V006",
+    "invoice_number": "ML/2026/041",
+    "invoice_date": "2026-10-28",
+    "po_number": "PO-110",
+    "line_no": 1,
+    "pretax": "30000.00",
+    "gross": "35400.00",
+    "status": "cleared",
+    "seed_pdf": "seed_invoices/ML-2026-041.pdf",
+    "file_sha256": "f9ab5099a5f00ed0b1b722950894afdb5f49bd808bdf6f78f178989564b2f07a"
+  },
+  {
+    "vendor_id": "V004",
+    "invoice_number": "BD-077",
+    "invoice_date": "2026-11-02",
+    "po_number": "PO-108",
+    "line_no": 1,
+    "pretax": "50000.00",
+    "gross": "59000.00",
+    "status": "cleared",
+    "seed_pdf": "seed_invoices/BD-077.pdf",
+    "file_sha256": "d7205460a706f9c5ef570ef479b84f16d2a02afd750deff2ce68aa935af3afe5"
+  },
+  {
+    "vendor_id": "V003",
+    "invoice_number": "KFS/2026/1790",
+    "invoice_date": "2026-09-30",
+    "po_number": "PO-121",
+    "line_no": 1,
+    "pretax": "50000.00",
+    "gross": "59000.00",
+    "status": "cleared",
+    "seed_pdf": null,
+    "file_sha256": null
+  },
+  {
+    "vendor_id": "V003",
+    "invoice_number": "KFS/2026/1791",
+    "invoice_date": "2026-10-31",
+    "po_number": "PO-121",
+    "line_no": 1,
+    "pretax": "30000.00",
+    "gross": "35400.00",
+    "status": "cleared",
+    "seed_pdf": null,
+    "file_sha256": null
+  }
+]
