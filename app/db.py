@@ -153,6 +153,9 @@ class Ref:
     def ledger_for_invoice(self, vendor_id, norm):
         return [dict(r) for r in self.c.execute("SELECT * FROM ledger WHERE vendor_id=? AND norm_number=?", (vendor_id, norm))]
 
+    def ledger_for_vendor(self, vendor_id):
+        return [dict(r) for r in self.c.execute("SELECT * FROM ledger WHERE vendor_id=?", (vendor_id,))]
+
     def hash_seen(self, sha):
         r = self.c.execute("SELECT 1 FROM ledger WHERE file_sha256=? LIMIT 1", (sha,)).fetchone()
         if r:

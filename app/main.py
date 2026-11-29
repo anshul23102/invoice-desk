@@ -499,10 +499,11 @@ class Review(BaseModel):
     line_no: int | None = None
     authorize_overage: bool = False
     bank_verified: bool = False
+    not_duplicate: bool = False
 
 
 # Reasons a reviewer can resolve with an override. Everything else needs a corrected invoice, not an override.
-RESOLVABLE = {"AMBIGUOUS_VENDOR", "PO_REFERENCE_MISSING", "AMBIGUOUS_PO_LINE", "PO_BALANCE_EXCEEDED", "BANK_DETAILS_CHANGED"}
+RESOLVABLE = {"AMBIGUOUS_VENDOR", "PO_REFERENCE_MISSING", "AMBIGUOUS_PO_LINE", "PO_BALANCE_EXCEEDED", "BANK_DETAILS_CHANGED", "POSSIBLE_DUPLICATE_NUMBER"}
 
 
 @app.post("/api/runs/{rid}/review")
@@ -528,7 +529,7 @@ def review(rid: str, req: Review):
     if blocked:
         raise HTTPException(409, f"{', '.join(blocked)} cannot be overridden: the invoice itself needs correcting. Reject it or request a corrected copy.")
     ov = {k: v for k, v in dict(vendor_id=req.vendor_id, po_number=req.po_number, line_no=req.line_no,
-                                authorize_overage=req.authorize_overage, bank_verified=req.bank_verified).items() if v}
+                                authorize_overage=req.authorize_overage, bank_verified=req.bank_verified, not_duplicate=req.not_duplicate).items() if v}
     d = commit_run(rid, r["extraction"], sha=None, overrides=ov)
     if d["outcome"] != "cleared":
         raise HTTPException(409, f"Still not clear after the override: {d['explanation']}")

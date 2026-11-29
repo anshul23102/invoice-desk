@@ -11,7 +11,7 @@ const GLYPH = { cleared: "✓", review: "!", duplicate: "⧉", failed: "✕", re
 const REASON = {
   PO_BALANCE_EXCEEDED: "Over PO balance", ARITHMETIC_MISMATCH: "Amounts don't add up", MISSING_REQUIRED_FIELD: "Missing field", BUYER_MISMATCH: "Wrong buyer",
   VENDOR_NOT_APPROVED: "Vendor not approved", VENDOR_BLOCKED: "Vendor blocked", AMBIGUOUS_VENDOR: "Ambiguous vendor", BANK_DETAILS_CHANGED: "Bank details changed",
-  DUPLICATE_FILE_HASH: "Same file again", DUPLICATE_OF_EXISTING: "Already cleared", POSSIBLE_REVISION: "Possible revision", PO_REFERENCE_MISSING: "No PO number",
+  DUPLICATE_FILE_HASH: "Same file again", DUPLICATE_OF_EXISTING: "Already cleared", POSSIBLE_REVISION: "Possible revision", POSSIBLE_DUPLICATE_NUMBER: "Number looks like a cleared invoice", PO_REFERENCE_MISSING: "No PO number",
   PO_NOT_FOUND: "PO not found", PO_VENDOR_MISMATCH: "PO belongs to another vendor", PO_NOT_OPEN: "PO not open", CURRENCY_MISMATCH: "Currency mismatch",
   AMBIGUOUS_PO_LINE: "Ambiguous PO line", UNIT_PRICE_MISMATCH: "Unit rate differs from PO", NOT_AN_INVOICE_CREDIT_NOTE: "Credit note", NOT_AN_INVOICE_DELIVERY_NOTE: "Delivery note",
   NOT_AN_INVOICE_RECEIPT: "Receipt, not an invoice", NOT_AN_INVOICE_OTHER: "Not an invoice", MULTIPLE_DOCUMENTS: "Several documents", UNREADABLE_ENCRYPTED: "Locked PDF",
@@ -20,7 +20,7 @@ const REASON = {
 const reason = c => REASON[c] || c;
 // Notes worth a human's attention. Routine bookkeeping flags (e.g. both readers agreed) stay out of the way.
 const NOTE = {
-  OCR_AMOUNT_REPAIRED: "OCR slip repaired", TEXT_LAYER_CONFLICT: "Text layer overruled by the page", LLM_PRIMARY: "Gemini read it", LLM_DISCARDED: "Gemini reading rejected",
+  OCR_AMOUNT_REPAIRED: "OCR slip repaired", EARLY_PAYMENT_DISCOUNT: "Early-payment discount available", TEXT_LAYER_CONFLICT: "Text layer overruled by the page", LLM_PRIMARY: "Gemini read it", LLM_DISCARDED: "Gemini reading rejected",
   SUBTOTAL_DERIVED: "Subtotal derived", SUBTOTAL_DERIVED_FROM_INCLUSIVE_TOTAL: "Pre-tax derived from GST-inclusive total", CURRENCY_INFERRED: "Currency assumed",
   CURRENCY_INFERRED_FROM_TAX_ID: "Currency assumed", VENDOR_FUZZY_NAME: "Vendor name near-match", VENDOR_RESOLVED_BY_GSTIN: "Vendor matched by tax ID",
   PO_REFERENCE_NORMALISED: "PO reference reformatted", PO_LINE_MATCHED_BY_WORDING: "PO line matched by wording", BUYER_OTHER_STATE_REGISTRATION: "Other-state GST registration",
@@ -336,7 +336,7 @@ function decisionCard(run, ex) {
 let vendorCache = null;
 function reviewCard(run) {
   const d = run.decision, codes = d.reason_codes || [];
-  const resolvable = new Set(["AMBIGUOUS_VENDOR", "PO_REFERENCE_MISSING", "AMBIGUOUS_PO_LINE", "PO_BALANCE_EXCEEDED", "BANK_DETAILS_CHANGED"]);
+  const resolvable = new Set(["AMBIGUOUS_VENDOR", "PO_REFERENCE_MISSING", "AMBIGUOUS_PO_LINE", "PO_BALANCE_EXCEEDED", "BANK_DETAILS_CHANGED", "POSSIBLE_DUPLICATE_NUMBER"]);
   const blocked = codes.filter(c => !resolvable.has(c));
   const poOpts = (d.candidates || []).filter(c => c.po_number).map(c => `<option value="${esc(c.po_number)}|${c.line_no}">${esc(c.po_number)} line ${c.line_no}: ${esc(c.description)} (remaining ${money(c.remaining)})</option>`).join("");
   return `<section class="card" aria-labelledby="rv-h"><h2 id="rv-h">Your decision</h2>
@@ -344,6 +344,7 @@ function reviewCard(run) {
       ${codes.includes("AMBIGUOUS_VENDOR") ? `<label class="f" for="rv-vendor">Which vendor is this?</label><select id="rv-vendor"><option value="">Choose a vendor</option></select>` : ""}
       ${poOpts && (codes.includes("PO_REFERENCE_MISSING") || codes.includes("AMBIGUOUS_PO_LINE")) ? `<label class="f" for="rv-po">Which PO line applies?</label><select id="rv-po"><option value="">Choose a PO line</option>${poOpts}</select>` : ""}
       ${codes.includes("PO_BALANCE_EXCEEDED") ? `<label class="cb"><input type="checkbox" id="rv-over"> The PO owner has authorised the extra amount</label>` : ""}
+      ${codes.includes("POSSIBLE_DUPLICATE_NUMBER") ? `<label class="cb"><input type="checkbox" id="rv-dup"> I checked: this is a different invoice, not a resend</label>` : ""}
       ${codes.includes("BANK_DETAILS_CHANGED") ? `<label class="cb"><input type="checkbox" id="rv-bank"> I confirmed the new bank account by phone, on a number we already hold</label>` : ""}`}
     <label class="f" for="rv-reason">Reason (kept in the audit trail)</label><textarea id="rv-reason" placeholder="What did you check, and with whom?"></textarea>
     <div class="row decide" style="margin-top:12px">${blocked.length ? "" : `<button class="btn primary" id="rv-approve">Approve and reserve</button>`}<button class="btn danger" id="rv-reject">Reject invoice</button></div>
@@ -357,7 +358,7 @@ async function bindReview(run) {
   const sel = $("#rv-vendor");
   if (sel) { vendorCache = vendorCache || await api("/vendors"); sel.innerHTML = `<option value="">Choose a vendor</option>` + vendorCache.map(v => `<option value="${esc(v.vendor_id)}">${esc(v.name)}${v.status !== "approved" ? " (" + esc(v.status) + ")" : ""}</option>`).join(""); }
   const send = async action => {
-    const body = { action, reason: $("#rv-reason").value, vendor_id: sel && sel.value || null, authorize_overage: !!($("#rv-over") && $("#rv-over").checked), bank_verified: !!($("#rv-bank") && $("#rv-bank").checked) };
+    const body = { action, reason: $("#rv-reason").value, vendor_id: sel && sel.value || null, authorize_overage: !!($("#rv-over") && $("#rv-over").checked), bank_verified: !!($("#rv-bank") && $("#rv-bank").checked), not_duplicate: !!($("#rv-dup") && $("#rv-dup").checked) };
     const po = $("#rv-po"); if (po && po.value) { const [n, l] = po.value.split("|"); body.po_number = n; body.line_no = Number(l); }
     try { const res = await api(`/runs/${run.id}/review`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); toast(action === "approve" ? (res.learned && res.learned.length ? "Approved. Learned: " + res.learned[0] : "Approved and reserved") : "Invoice rejected"); const r = await api("/runs/" + run.id); paintRun(r, r.events); refreshBadge(); announce(action === "approve" ? "Approved" : "Rejected"); }
     catch (e) { $("#rv-err").textContent = e.message; }
@@ -556,6 +557,7 @@ async function pageRules() {
     <label class="f" for="p3">Unit-rate difference allowed vs PO (INR)</label><input id="p3" inputmode="decimal" value="${esc(p.price_tolerance)}">
     <label class="f" for="p4">…or this % of the PO rate, whichever is larger</label><input id="p4" inputmode="decimal" value="${esc(p.price_tolerance_pct)}">
     <div class="row" style="margin-top:14px"><button class="btn primary" id="save">Save tolerances</button><span id="perr" class="err" role="alert"></span></div>
+    <p class="muted"><b>Why these defaults.</b> Rounding of ₹1 absorbs the paise vendors drop when they print totals. Overspend starts at zero: money beyond what the PO authorised is a decision for its owner, so it is asked about, never absorbed. The rate check allows 0.5% because unit rates are often rounded on the page; a real price change is far larger. There is no industry standard, so each is a setting you can change.</p>
     <p class="muted">Buyer: ${esc(p.buyer_name)} · ${esc(p.buyer_gstin)}</p></section>
   <section class="card" aria-labelledby="as2-h"><h2 id="as2-h">Business assumptions (for the impact card)</h2>
     <label class="f" for="a1">Minutes to process one invoice by hand</label><input id="a1" inputmode="decimal" value="${esc(asm.manual_minutes)}">

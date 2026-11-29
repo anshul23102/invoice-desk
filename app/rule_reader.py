@@ -245,6 +245,15 @@ def _fuzzy_kind(label):
     return best[1] if best[0] >= 0.82 else None
 
 
+def parse_discount_terms(text):
+    """'2/10 net 30' or '2% discount if paid within 10 days' -> dict(pct, days, net_days) or None. Informational: never changes a decision."""
+    m = re.search(r"(\d+(?:\.\d+)?)\s*/\s*(\d{1,3})\s*,?\s*net\s*(\d{1,3})", text, re.I)
+    if m:
+        return dict(pct=m.group(1), days=int(m.group(2)), net_days=int(m.group(3)))
+    m = re.search(r"(\d+(?:\.\d+)?)\s*%\s*(?:cash\s+)?discount\s+(?:if|when|for)\s+paid\s+within\s+(\d{1,3})\s*days", text, re.I)
+    return dict(pct=m.group(1), days=int(m.group(2)), net_days=None) if m else None
+
+
 def _first_gstin(text):
     t = re.sub(r"GSTIN:?", " ", text)
     m = GSTIN.search(t) or re.search(r"\b\d{2}[A-Z0-9]{13}\b", t)
@@ -511,6 +520,7 @@ def _read(pages, merger):
         if doc_type != "Delivery Note" else [],
         bank_account=re.sub(r"\D", "", bank_acc.group(1)) if bank_acc else None, bank_ifsc=ifsc.group(1) if ifsc else None,
         bank_change_notice=bool(re.search(r"bank account has changed|account details have changed|new bank account", text_all.lower())),
+        early_payment=parse_discount_terms(text_all),
         multiple_documents=starts if starts > 1 else None, reader_flags=flags, evidence=ev, source_pages=[p["source"] for p in pages],
     )
     if doc_type == "Delivery Note":

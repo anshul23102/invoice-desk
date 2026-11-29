@@ -101,6 +101,7 @@ NEXT = {
     "BANK_DETAILS_CHANGED": "Bank account differs from the vendor master. Verify the new account by call-back to a known number before any payment.",
     "DUPLICATE_FILE_HASH": "This exact file was already processed. Link to the earlier record; nothing consumed.",
     "DUPLICATE_OF_EXISTING": "Same vendor, invoice number and amount as an invoice already cleared. Link to it; nothing consumed.",
+    "POSSIBLE_DUPLICATE_NUMBER": "Number looks like an invoice already cleared for the same amount ({detail}). Confirm it is a different invoice before anything is reserved.",
     "POSSIBLE_REVISION": "Same vendor and invoice number as a cleared invoice but the amount differs ({detail}). Ask whether this is a revision or a second charge.",
     "PO_REFERENCE_MISSING": "No PO number on the invoice. Confirm the best candidate: {cands}.",
     "PO_NOT_FOUND": "PO {po} does not exist. Ask the vendor for the correct reference.",
@@ -129,10 +130,11 @@ def evaluate(ex, ref, sha=None, overrides=None):
         _doc(ex, r)
         _required(ex, r)
         pretax = _arith(ex, r, tol)
+        _early_payment(ex, r)
         _buyer(ex, r, pol)
         vendor = _vendor(ex, ref, r, ov)
         _bank(ex, r, vendor, bool(ov.get("bank_verified")))
-        _duplicate(ex, ref, r, vendor, pretax, tol, sha)
+        _duplicate(ex, ref, r, vendor, pretax, tol, sha, ov)
         po, alloc = _po(ex, ref, r, vendor, pretax, tol, ov)
         _price(ex, r, po, alloc, price_tol, price_pct)
         _balance(ref, r, po, alloc, over_tol, ov)
@@ -249,6 +251,20 @@ def _buyer(ex, r, pol):
     r.ok("buyer", f"Billed to {pol['buyer_name']}.")
 
 
+_GST_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+def gstin_check_digit_fails(g):
+    """True only for a well-formed 15-character GSTIN whose last character does not match the standard mod-36 check digit."""
+    if not g or not re.fullmatch(r"\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]", g):
+        return False
+    total = 0
+    for i, ch in enumerate(g[:14]):
+        v = _GST_CHARS.index(ch) * (1 if i % 2 == 0 else 2)
+        total += v // 36 + v % 36
+    return _GST_CHARS[(36 - total % 36) % 36] != g[14]
+
+
 def _resolve_vendor(vendors, name, gst, ocr):
     """-> dict(status resolved|ambiguous|unknown, vendor, cands, flags[(code, detail)], note)"""
     flags = []
@@ -262,7 +278,8 @@ def _resolve_vendor(vendors, name, gst, ocr):
                 m = pick
                 flags.append(("GSTIN_OCR_TOLERANCE", f"Tax ID read as {gst}, within OCR error of {pick[0]['gstin']} ({pick[0]['name']}); accepted because the page was read by OCR."))
         if not m:
-            return dict(status="unknown", vendor=None, cands=[], flags=flags, note=f"Tax ID {gst} ('{name}') is not in the approved vendor master.")
+            typo = " Its check digit also fails, so it may be a typo or a misread." if gstin_check_digit_fails(gst) else ""
+            return dict(status="unknown", vendor=None, cands=[], flags=flags, note=f"Tax ID {gst} ('{name}') is not in the approved vendor master.{typo}")
         v = m[0]
         if name.strip().lower() != v["name"].lower():
             flags.append(("VENDOR_RESOLVED_BY_GSTIN", f"Printed name '{name}' differs from master '{v['name']}'; resolved by tax ID {v['gstin']}."))
@@ -364,7 +381,34 @@ def _bank(ex, r, v, ov_bank=False):
         r.ok("bank details", f"Account ending {master[-4:]} matches the vendor master.")
 
 
-def _duplicate(ex, ref, r, v, pretax, tol, sha):
+def _early_payment(ex, r):
+    ep = ex.get("early_payment")
+    if not ep or not ex.get("gross") or not ex.get("invoice_date"):
+        return
+    from datetime import date, timedelta
+    try:
+        save = (D(ex["gross"]) * D(ep["pct"]) / 100).quantize(D("0.01"), ROUND_HALF_UP)
+        by = date.fromisoformat(ex["invoice_date"]) + timedelta(days=int(ep["days"]))
+    except (ValueError, ArithmeticError):
+        return
+    r.flag("EARLY_PAYMENT_DISCOUNT", "payment terms",
+           f"Terms offer {ep['pct']}% off if paid within {ep['days']} days: paying by {by:%d %b %Y} saves {money(save)} on the invoice total." + (f" Otherwise due in {ep['net_days']} days." if ep.get("net_days") else ""))
+
+
+def lookalike_core(n):
+    """Digits of an invoice number after fixing letters OCR and typists swap for digits (O/0, I/1, L/1), minus leading zeros.
+    INV-0042, INV-O042, 0042 and 42/A all give '42'. Fewer than 3 digits is too little to compare."""
+    t, swap = norm_number(n), str.maketrans("OIL", "011")
+    while True:                       # only letters touching a digit are swapped, so the prefix INV is not turned into 1NV
+        u = re.sub(r"(?<=\d)[OIL]|[OIL](?=\d)", lambda m: m.group().translate(swap), t)
+        if u == t:
+            break
+        t = u
+    core = re.sub(r"\D", "", t).lstrip("0")
+    return core if len(core) >= 3 else None
+
+
+def _duplicate(ex, ref, r, v, pretax, tol, sha, ov):
     if sha and ref.hash_seen(sha):
         r.fail("DUPLICATE_FILE_HASH", "duplicate check", "This exact file was already processed.")
     rows = ref.ledger_for_invoice(v["vendor_id"], norm_number(ex["invoice_number"]))
@@ -376,6 +420,13 @@ def _duplicate(ex, ref, r, v, pretax, tol, sha):
         r.facts["detail"] = f"cleared at {money(prior)} pre-tax, now {money(pretax)}"
         r.fail("POSSIBLE_REVISION", "duplicate check",
                f"Invoice number {ex['invoice_number']} was already cleared for {money(prior)} pre-tax; this one shows {money(pretax)}.")
+    core = lookalike_core(ex["invoice_number"])
+    if core and not ov.get("not_duplicate") and pretax is not None:
+        for x in ref.ledger_for_vendor(v["vendor_id"]):
+            if x["norm_number"] != norm_number(ex["invoice_number"]) and lookalike_core(x["norm_number"]) == core and abs(D(x["pretax"]) - pretax) <= tol:
+                r.facts["detail"] = f"{x['norm_number']} for {money(D(x['pretax']))}"
+                r.fail("POSSIBLE_DUPLICATE_NUMBER", "duplicate check",
+                       f"Invoice number {ex['invoice_number']} looks like {x['norm_number']}, already cleared for the same amount ({money(D(x['pretax']))} pre-tax). A resend with a reformatted number is a classic double payment.")
     r.ok("duplicate check", "No earlier invoice with this vendor and number.")
 
 
