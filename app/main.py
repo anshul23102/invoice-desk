@@ -346,6 +346,18 @@ def export_case(rid: str):
     return JSONResponse(case, headers={"Content-Disposition": f'attachment; filename="case-{rid}.json"'})
 
 
+@app.get("/api/runs/{rid}/memo", response_class=HTMLResponse)
+def memo(rid: str):
+    r = db.get_run(rid)
+    if not r:
+        raise HTTPException(404, "No such run.")
+    c = db.connect()
+    reviews = [dict(x) for x in c.execute("SELECT * FROM reviews WHERE run_id=? ORDER BY id", (rid,))]
+    c.close()
+    from . import memo as memo_page
+    return HTMLResponse(memo_page.render(r, reviews))
+
+
 @app.get("/api/benchmark")
 def benchmark():
     """Measured results from tests/eval_run.py on the synthetic test set; empty when no run has been recorded."""

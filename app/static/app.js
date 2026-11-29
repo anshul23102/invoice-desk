@@ -291,7 +291,7 @@ function paintRun(run, events) {
     <div class="spread" style="margin-bottom:16px">
       <div><div class="row"><h1 style="margin:0" class="mono-title">${esc(run.filename)}</h1>${pill(running ? "running" : run.outcome || run.status, running ? "Running…" : "")}</div>
       <div class="muted mono" style="margin-top:2px">run ${esc(run.id)} · ${when(run.created_at)}${run.duration_ms ? " · " + secs(run.duration_ms) : ""}${run.versions ? " · " + esc(run.versions.reader || "") : ""}</div></div>
-      <div class="row"><a class="btn" href="/api/runs/${esc(run.id)}/export" download>Case file (JSON)</a><a class="btn" href="#/">Process another</a>${run.status === "failed" ? `<button class="btn primary" id="retry">Retry</button>` : ""}</div>
+      <div class="row"><a class="btn" href="/api/runs/${esc(run.id)}/memo" target="_blank" rel="noopener">Decision memo</a><a class="btn" href="/api/runs/${esc(run.id)}/export" download>Case file (JSON)</a><a class="btn" href="#/">Process another</a>${run.status === "failed" ? `<button class="btn primary" id="retry">Retry</button>` : ""}</div>
     </div>
     <div class="grid-run">
       <div>
