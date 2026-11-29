@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-29",
+  "files": 96,
+  "situations": 67,
+  "decisions_correct": 93,
+  "fields_all_correct": 88,
+  "wrong_clearances": 0,
+  "unnecessary_holds": 1,
+  "unnecessary_hold_files": [
+    "S11_multipage_carried_forward__scan.pdf"
+  ],
+  "wrong_clearance_files": [],
+  "ocr": "tesseract",
+  "second_reader": true,
+  "by_variant": {
+    "degraded": {
+      "correct": 4,
+      "total": 5
+    },
+    "digital": {
+      "correct": 48,
+      "total": 48
+    },
+    "scan": {
+      "correct": 21,
+      "total": 23
+    },
+    "photo": {
+      "correct": 1,
+      "total": 1
+    },
+    "format": {
+      "correct": 18,
+      "total": 18
+    },
+    "hybrid_stale": {
+      "correct": 1,
+      "total": 1
+    }
+  },
+  "note": "Synthetic invoices generated for this project. Every file is run from the same starting ledger. 'Wrong clearance' means the app cleared an invoice that should have been held."
+}

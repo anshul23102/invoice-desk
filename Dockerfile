@@ -14,6 +14,8 @@ COPY data ./data
 COPY invoices ./invoices
 COPY ground_truth.json ./
 ENV PS1_DB=/tmp/ps1.db PS1_UPLOADS=/tmp/uploads PS1_OCR=tesseract PS1_RATE_PER_MIN=15 PYTHONUNBUFFERED=1
+# Free hosts give a fraction of one CPU; Tesseract's OpenMP threads would busy-wait on it and a page could take minutes.
+ENV OMP_THREAD_LIMIT=1 OMP_WAIT_POLICY=PASSIVE
 EXPOSE 8080
 # Single worker on purpose: the PO ledger is one SQLite file and the commit step relies on its write lock.
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}"]
