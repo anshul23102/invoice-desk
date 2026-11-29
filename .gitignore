@@ -14,3 +14,4 @@ eval_results.json
 uploads/
 app/ocr/vision_ocr
 deploy/
+CLAUDE.md
