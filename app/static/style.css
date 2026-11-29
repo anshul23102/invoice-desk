@@ -95,7 +95,7 @@ th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color
 td{padding:12px;border-bottom:1px solid var(--line2);vertical-align:top}
 tr.link{cursor:pointer} tr.link:hover td{background:var(--paper)}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tablewrap{overflow-x:auto}
+.tablewrap{overflow-x:auto;position:relative}
 a.rowlink{text-decoration:none} a.rowlink:hover{text-decoration:underline}
 
 /* ---- upload + samples ------------------------------------------------------------------------------------------- */
@@ -161,7 +161,7 @@ details.step[open]>summary .ss{display:none}
 @keyframes spin{to{transform:rotate(360deg)}} @keyframes slide{0%{margin-left:-40%}100%{margin-left:100%}}
 
 /* ---- dashboard ---------------------------------------------------------------------------------------------------------------- */
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .kpi{border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;background:var(--panel)}
 .kpi .v{font-size:28px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .kpi .l{color:var(--ink3);font-size:13px;margin-top:2px}
@@ -246,4 +246,19 @@ article.edge h3{margin:0 0 4px;font-size:14.5px} article.edge p{margin:0 0 12px;
   .top{grid-template-columns:1fr auto;padding:12px 24px}
   .top nav{grid-column:1 / -1;grid-row:2;justify-content:flex-start;overflow-x:auto;padding-bottom:2px}
   .kpi .v{font-size:23px;overflow-wrap:anywhere}
+}
+
+/* proof line: one sentence of measured results under the page title */
+.proof{margin:-12px 0 22px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bone);color:var(--ink2);font-size:14px;max-width:none}
+.proof b{color:var(--ink);font-weight:500}
+/* review round-1 fixes */
+.kpi .v{white-space:nowrap}
+.grid2>*,.card{min-width:0}
+.codebox{max-width:100%}
+.badge{font-size:12px}.tag{font-size:12px}th{font-size:12px}.fn,i.ai{font-size:12px}
+nav a{padding:10px 14px}.status,.btn{min-height:40px}.chip{height:36px}.btn.small{height:36px}
+.spread a{display:inline-block;padding:8px 4px}
+@media (max-width:720px){
+  .decide{position:sticky;bottom:0;background:var(--panel);padding:10px 0;margin-bottom:-4px;border-top:1px solid var(--line);z-index:5}
+  .proof{margin-top:-14px}
 }

@@ -119,6 +119,7 @@ async function pageProcess() {
   view.innerHTML = `
     <h1>Process an invoice</h1>
     <p class="sub">Upload an invoice in almost any format. Every stage runs for real and is shown as it happens. Fixed rules make the decision, never the AI reader.</p>
+    <p class="proof" id="proof" hidden></p>
     <div class="grid2">
       <div>
         <section class="card" aria-labelledby="up-h">
@@ -138,6 +139,12 @@ async function pageProcess() {
         <div id="samples" class="samples" aria-live="polite">${skeleton(5)}</div>
       </section>
     </div>`;
+  api("/benchmark").then(b => {
+    if (!b || !b.files) return;
+    const hold = b.unnecessary_holds ? `${b.unnecessary_holds} cleared invoice${b.unnecessary_holds === 1 ? "" : "s"} sent to a person unnecessarily (it errs toward review)` : "no unnecessary holds";
+    $("#proof").innerHTML = `Tested on ${b.files} invoices covering ${b.situations} situations: <b>${b.wrong_clearances === 0 ? "none wrongly cleared" : b.wrong_clearances + " wrongly cleared"}</b>, ${b.decisions_correct} of ${b.files} decided exactly right, ${hold}. <a href="#/about">How it was tested</a>`;
+    $("#proof").hidden = false;
+  }).catch(() => {});
   const drop = $("#drop"), file = $("#file");
   const send = async (list, combine) => {
     $("#uerr").textContent = "";
@@ -339,7 +346,7 @@ function reviewCard(run) {
       ${codes.includes("PO_BALANCE_EXCEEDED") ? `<label class="cb"><input type="checkbox" id="rv-over"> The PO owner has authorised the extra amount</label>` : ""}
       ${codes.includes("BANK_DETAILS_CHANGED") ? `<label class="cb"><input type="checkbox" id="rv-bank"> I confirmed the new bank account by phone, on a number we already hold</label>` : ""}`}
     <label class="f" for="rv-reason">Reason (kept in the audit trail)</label><textarea id="rv-reason" placeholder="What did you check, and with whom?"></textarea>
-    <div class="row" style="margin-top:12px">${blocked.length ? "" : `<button class="btn primary" id="rv-approve">Approve and reserve</button>`}<button class="btn danger" id="rv-reject">Reject invoice</button></div>
+    <div class="row decide" style="margin-top:12px">${blocked.length ? "" : `<button class="btn primary" id="rv-approve">Approve and reserve</button>`}<button class="btn danger" id="rv-reject">Reject invoice</button></div>
     <div id="rv-err" class="err" role="alert" style="margin-top:8px"></div></section>`;
 }
 function auditCard(rs) {
@@ -392,7 +399,7 @@ async function pageRuns() {
     runs = rs;
     $("#impact").innerHTML = impactCard(im);
     $("#kpis").innerHTML = [
-      [st.total, "Invoices processed"], [Math.round(st.touchless_rate * 100) + "%", "Cleared with no human touch"], [secs(st.avg_ms) || "–", "Average processing time"],
+      [Math.round(st.touchless_rate * 100) + "%", "Cleared with no human touch"], [secs(st.avg_ms) || "–", "Average processing time"],
       [money(st.held_value), "Waiting on review"], [money(st.reserved_pretax), "Pre-tax reserved on POs"],
     ].map(([v, l]) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
     $("#charts").innerHTML = `<section class="card" aria-labelledby="oc-h"><h2 id="oc-h">Outcomes</h2>${outcomeChart(st.by_outcome, st.total)}</section><section class="card" aria-labelledby="rc-h" style="margin-top:0"><h2 id="rc-h">Why invoices were held</h2>${reasonChart(st.top_reasons)}</section>`;
@@ -407,7 +414,7 @@ function impactCard(im) {
   if (!im.invoices) return `<section class="card impact"><h2>What this has done</h2>${emptyState("No invoices processed yet", "Process a few and the business impact appears here: hours saved, cost avoided, payments stopped.")}</section>`;
   const a = im.assumptions, cur = v => money(v);
   const cell = (big, label, sub) => `<div class="icell"><div class="iv">${big}</div><div class="il">${label}</div><div class="is">${sub}</div></div>`;
-  return `<section class="card impact" aria-labelledby="imp-h"><div class="spread"><h2 id="imp-h" style="margin:0">What this has done</h2><span class="muted">${im.invoices} invoice${im.invoices > 1 ? "s" : ""} processed</span></div>
+  return `<section class="card impact" aria-labelledby="imp-h"><div class="spread"><h2 id="imp-h" style="margin:0">What this has done</h2><span class="muted">across ${im.invoices} invoice${im.invoices > 1 ? "s" : ""}</span></div>
     <div class="igrid">
       ${cell(im.hours_avoided + " h", "Manual handling avoided", `${im.touchless} cleared with no person (${Math.round(im.touchless_rate * 100)}%), at about ${a.manual_minutes} min each by hand`)}
       ${cell(cur(im.cost_avoided), "Handling cost avoided (estimate)", `at ${cur(a.manual_cost)} per invoice processed manually`)}

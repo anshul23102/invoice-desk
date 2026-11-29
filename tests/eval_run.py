@@ -79,6 +79,15 @@ for r in rows:
     by[r["variant"]][0] += r["outcome_ok"] and r["reasons_ok"]
 print("by variant:", {k: f"{v[0]}/{v[1]}" for k, v in by.items()})
 json.dump(rows, open(os.path.join(ROOT, "eval_results.json"), "w"), indent=2)
+if os.environ.get("PS1_BENCH_OUT") and not split and not only:
+    from app import llm_reader, reading
+    scen = {e["scenario"] for e in gt}
+    json.dump(dict(
+        date=time.strftime("%Y-%m-%d"), files=n, situations=len(scen), decisions_correct=good, fields_all_correct=sum(not r["fmis"] for r in rows),
+        wrong_clearances=len(false_clear), unnecessary_holds=len(unneeded_hold), unnecessary_hold_files=unneeded_hold, wrong_clearance_files=false_clear,
+        ocr=reading.ocr_engine(), second_reader=bool(llm_reader.available()), by_variant={k: dict(correct=v[0], total=v[1]) for k, v in by.items()},
+        note="Synthetic invoices generated for this project. Every file is run from the same starting ledger. 'Wrong clearance' means the app cleared an invoice that should have been held.",
+    ), open(os.environ["PS1_BENCH_OUT"], "w"), indent=2)
 
 fl = Counter(f for r in rows for f in (r["flags"] or []))
 print("reader flags:", {k: v for k, v in fl.items() if k in ("READERS_AGREE", "LLM_PRIMARY", "LLM_DISCARDED", "SECOND_READER_UNAVAILABLE", "OCR_AMOUNT_REPAIRED", "TEXT_LAYER_CONFLICT")})

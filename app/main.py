@@ -13,7 +13,7 @@ import time
 from decimal import Decimal as D
 
 from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -100,6 +100,12 @@ def _cleanup_uploads(days=3):
 
 
 _cleanup_uploads()
+
+
+@app.get("/favicon.svg", include_in_schema=False)
+def favicon():
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#171717"/><path d="M9 11h14M9 16h14M9 21h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>'
+    return Response(svg, media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.get("/healthz")
@@ -338,6 +344,16 @@ def export_case(rid: str):
     case = dict(summary=public_run(r), extraction=r["extraction"], decision=r["decision"], events=db.events_after(rid), reviews=reviews,
                 versions=r["versions"], original_sha256=r["sha256"])
     return JSONResponse(case, headers={"Content-Disposition": f'attachment; filename="case-{rid}.json"'})
+
+
+@app.get("/api/benchmark")
+def benchmark():
+    """Measured results from tests/eval_run.py on the synthetic test set; empty when no run has been recorded."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "benchmark.json")
+    try:
+        return json.load(open(path))
+    except (OSError, ValueError):
+        return {}
 
 
 @app.get("/api/export/runs.csv")

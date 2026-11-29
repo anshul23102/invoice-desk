@@ -91,7 +91,17 @@ def process(run_id, path, filename=None):
         emit("error", "fail", "Processing failed", dict(error=str(e), trace=traceback.format_exc()[-600:]))
         db.update_run(run_id, status="failed", outcome="failed", finished_at=time.time(), duration_ms=int((time.time() - t0) * 1000),
                       decision=dict(outcome="failed", reason_codes=["PROCESSING_ERROR"], flags=[], checks=[], consumed_pretax="0.00",
-                                    next_action="Retry the run. Nothing was reserved.", explanation=str(e), allocations=[], candidates=[]))
+                                    next_action="Retry the run. Nothing was reserved.", explanation=_plain_error(e), allocations=[], candidates=[]))
+
+
+def _plain_error(e):
+    """What a person should read when a run breaks. The raw error (paths, commands) stays in the event log only."""
+    t = str(e).lower()
+    if "timed out" in t or "timeout" in t:
+        return "The scanner took too long to respond. Nothing was reserved and nothing was learned from this file. Retry it; if it keeps happening, the file may be unusually large or damaged."
+    if "ocr" in t or "tesseract" in t or "vision" in t:
+        return "The text reader could not process this file. Nothing was reserved. Retry it, or upload a clearer copy."
+    return "Something went wrong while reading this file. Nothing was reserved and no balance changed. Retry it; the technical detail is saved under Audit."
 
 
 def _process(run_id, upload_path, filename, emit, t0):
