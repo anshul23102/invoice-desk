@@ -132,11 +132,18 @@ async function pageProcess() {
         <section class="card" aria-labelledby="rec-h"><div class="spread"><h2 id="rec-h" style="margin:0">Recent runs</h2><a href="#/runs">All runs</a></div><div id="recent" style="margin-top:8px">${skeleton(3)}</div></section>
       </div>
       <section class="card" aria-labelledby="smp-h">
-        <div class="spread"><h2 id="smp-h" style="margin:0">Try a sample</h2><span class="muted">synthetic test invoices</span></div>
-        <p class="muted" style="margin:6px 0 10px">Each one is a different real-world situation. Run <b>Clean clearance</b> before <b>Over balance scan</b>: the second depends on the balance the first leaves behind.</p>
-        <div class="row"><div class="chips" id="scat" role="group" aria-label="Sample category"></div></div>
-        <input id="sq" type="search" placeholder="Search samples" aria-label="Search samples" style="margin:10px 0">
-        <div id="samples" class="samples" aria-live="polite">${skeleton(5)}</div>
+        <h2 id="smp-h" style="margin:0 0 4px">No invoice at hand? Try it in three steps</h2>
+        <p class="muted" style="margin:0 0 12px">Synthetic invoices. Run them in this order: the second depends on what the first leaves on the purchase order.</p>
+        <ol class="starters" id="starters">
+          <li><div><b>A clean invoice</b><span>Matches PO-104 and clears by itself. ₹60,000 is reserved on the PO.</span></div><button class="btn small primary" data-f="S01_clean_clearance__digital.pdf">Run it</button></li>
+          <li><div><b>Then a photographed invoice that goes over budget</b><span>Only ₹40,000 is left on PO-104, so it is held, with the exact overage.</span></div><button class="btn small primary" data-f="S02_over_balance_scan__scan.pdf">Run it</button></li>
+          <li><div><b>An invoice with new bank details</b><span>A classic fraud pattern. It is held until someone phones the vendor on a number you already have.</span></div><button class="btn small primary" data-f="S16_bank_details_changed__digital.pdf">Run it</button></li>
+        </ol>
+        <details class="more"><summary>More examples (<span id="mcount">…</span>)</summary>
+          <div class="row" style="margin-top:10px"><div class="chips" id="scat" role="group" aria-label="Sample category"></div></div>
+          <input id="sq" type="search" placeholder="Search samples" aria-label="Search samples" style="margin:10px 0">
+          <div id="samples" class="samples" aria-live="polite">${skeleton(5)}</div>
+        </details>
       </section>
     </div>`;
   api("/benchmark").then(b => {
@@ -146,6 +153,12 @@ async function pageProcess() {
     $("#proof").hidden = false;
   }).catch(() => {});
   const drop = $("#drop"), file = $("#file");
+  $("#starters").onclick = async e => {
+    const b = e.target.closest("button[data-f]"); if (!b) return;
+    b.disabled = true;
+    try { const r = await api("/runs/sample", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file: b.dataset.f }) }); location.hash = "#/run/" + r.id; }
+    catch (err) { toast(err.message); b.disabled = false; }
+  };
   const send = async (list, combine) => {
     $("#uerr").textContent = "";
     if (!list.length) return;
@@ -187,6 +200,7 @@ function paintSamples(samples) {
     m.get(s.scenario).variants.push({ file: s.file, label: s.variant === "format" ? ext(s.file) : VARIANT[s.variant] || s.variant });
   }
   const all = [...m.values()];
+  $("#mcount").textContent = all.length;
   let cat = "All", q = "";
   const cats = ["All", "Clean invoices", "Edge cases", "Real-world variety", "Files & formats"];
   const draw = () => {
@@ -287,6 +301,7 @@ function timelineHtml(run, events, running) {
 function paintRun(run, events) {
   const running = run.status === "queued" || run.status === "running";
   const d = run.decision, ex = run.extraction || {};
+  const decisionParts = d && !running ? decisionCard(run, ex) : ["", ""];
   view.innerHTML = `
     <div class="spread" style="margin-bottom:16px">
       <div><div class="row"><h1 style="margin:0" class="mono-title">${esc(run.filename)}</h1>${pill(running ? "running" : run.outcome || run.status, running ? "Running…" : "")}</div>
@@ -295,8 +310,9 @@ function paintRun(run, events) {
     </div>
     <div class="grid-run">
       <div>
-        ${d && !running ? decisionCard(run, ex) : ""}
+        ${d && !running ? decisionParts[0] : ""}
         ${d && !running && run.outcome === "review" ? reviewCard(run) : ""}
+        ${d && !running ? decisionParts[1] : ""}
         ${timelineHtml(run, events, running)}
         ${run.reviews && run.reviews.length ? auditCard(run.reviews) : ""}
       </div>
@@ -319,18 +335,21 @@ function decisionCard(run, ex) {
   const fields = [["Vendor", ex.vendor_name, "vendor_name"], ["Tax ID", ex.vendor_gstin], ["Invoice number", ex.invoice_number, "number"], ["Invoice date", ex.invoice_date, "date"], ["PO reference", ex.po_reference, "po"], ["Currency", ex.currency], ["Bank account", ex.bank_account && "…" + String(ex.bank_account).slice(-4)], ["Billed to", ex.buyer_name]];
   const facts = [["Vendor", ex.vendor_name], ["Invoice", ex.invoice_number], ["Date", ex.invoice_date], ["PO", d.po_number || ex.po_reference], ["Total", ex.gross ? money(ex.gross, cur) : null]].filter(f => f[1]);
   const nt = notes(d.flags);
-  return `<section class="card decision ${esc(o)}" aria-labelledby="dec-h">
+  const head = `<section class="card decision ${esc(o)}" aria-labelledby="dec-h">
     <div class="verdict"><span class="vg" aria-hidden="true">${GLYPH[o] || ""}</span><div><h2 id="dec-h" class="big">${esc(LABEL[o] || o)}</h2>
       <div class="row">${(d.reason_codes || []).map(c => `<span class="tag reason">${esc(reason(c))}</span>`).join("")}</div></div></div>
     <p class="why">${esc(d.explanation || "")}</p>
     <div class="next"><b>Next action</b>${esc(d.next_action || "")}</div>
+  </section>`;
+  const rest = `<section class="card evidence" aria-label="Evidence behind the decision">
     ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
     ${nt.length ? `<div class="notes"><b>Worth knowing:</b> ${nt.map(f => `<span class="tag flag">${esc(NOTE[f])}</span>`).join("")}</div>` : ""}
     ${al.length ? `<h3>PO ${esc(d.po_number || "")}: effect on the balance</h3><table class="numbers"><tbody>${al.map(a => `<tr><th scope="row">Line ${a.line_no}: authorised pre-tax</th><td>${money(a.authorized, cur)}</td></tr><tr><th scope="row">Already cleared</th><td>${money(a.already_cleared, cur)}</td></tr><tr><th scope="row">Remaining before this invoice</th><td>${money(a.remaining, cur)}</td></tr><tr class="hl"><th scope="row">This invoice, pre-tax</th><td>${money(a.pretax, cur)}</td></tr>`).join("")}</tbody></table>` : ""}
     ${num.length ? `<details ${o === "cleared" ? "" : "open"}><summary>Amounts read from the page</summary><table class="numbers"><tbody>${num.map(([l, v, hl]) => `<tr class="${hl ? "hl" : ""}"><th scope="row">${esc(l)}</th><td>${String(v).startsWith("-") ? "-" + money(String(v).slice(1), cur) : money(v, cur)}</td></tr>`).join("")}</tbody></table></details>` : ""}
     <details><summary>Fields and where each was read from</summary><table class="numbers"><tbody>${fields.filter(f => f[1]).map(f => `<tr><th scope="row">${esc(f[0])}</th><td style="font-weight:500">${esc(f[1])}${f[2] && evid[f[2]] ? `<div class="muted mono" style="font-weight:400">p${evid[f[2]].page}: ${esc(evid[f[2]].quote)}</div>` : ""}</td></tr>`).join("")}</tbody></table></details>
-    ${d.draft ? `<details open><summary>Draft message to ${esc(d.draft.audience)}</summary><div class="draft">${esc(d.draft.text)}</div><div style="margin-top:8px"><button class="btn small" id="copydraft">Copy message</button></div></details>` : ""}
+    ${d.draft ? `<details open><summary>Draft message to ${esc(d.draft.audience)}</summary><div class="draft">${esc(d.draft.text)}</div><div class="row" style="margin-top:8px"><button class="btn small" id="copydraft">Copy message</button><a class="btn small" href="mailto:?subject=${encodeURIComponent(`Invoice ${ex.invoice_number || ""} from ${ex.vendor_name || "vendor"}`.replace("  ", " "))}&body=${encodeURIComponent(d.draft.text)}">Open in email</a></div></details>` : ""}
   </section>`;
+  return [head, rest];
 }
 
 let vendorCache = null;
@@ -340,7 +359,7 @@ function reviewCard(run) {
   const blocked = codes.filter(c => !resolvable.has(c));
   const poOpts = (d.candidates || []).filter(c => c.po_number).map(c => `<option value="${esc(c.po_number)}|${c.line_no}">${esc(c.po_number)} line ${c.line_no}: ${esc(c.description)} (remaining ${money(c.remaining)})</option>`).join("");
   return `<section class="card" aria-labelledby="rv-h"><h2 id="rv-h">Your decision</h2>
-    ${blocked.length ? `<p class="muted">${esc(blocked.map(reason).join(", "))} can't be overridden because the invoice itself needs correcting. Send the draft message above, or reject this one.</p>` : `
+    ${blocked.length ? `<p class="muted">${esc(blocked.map(reason).join(", "))} can't be overridden because the invoice itself needs correcting. Send the draft message below, or reject this one.</p>` : `
       ${codes.includes("AMBIGUOUS_VENDOR") ? `<label class="f" for="rv-vendor">Which vendor is this?</label><select id="rv-vendor"><option value="">Choose a vendor</option></select>` : ""}
       ${poOpts && (codes.includes("PO_REFERENCE_MISSING") || codes.includes("AMBIGUOUS_PO_LINE")) ? `<label class="f" for="rv-po">Which PO line applies?</label><select id="rv-po"><option value="">Choose a PO line</option>${poOpts}</select>` : ""}
       ${codes.includes("PO_BALANCE_EXCEEDED") ? `<label class="cb"><input type="checkbox" id="rv-over"> The PO owner has authorised the extra amount</label>` : ""}
@@ -360,7 +379,9 @@ async function bindReview(run) {
   const send = async action => {
     const body = { action, reason: $("#rv-reason").value, vendor_id: sel && sel.value || null, authorize_overage: !!($("#rv-over") && $("#rv-over").checked), bank_verified: !!($("#rv-bank") && $("#rv-bank").checked), not_duplicate: !!($("#rv-dup") && $("#rv-dup").checked) };
     const po = $("#rv-po"); if (po && po.value) { const [n, l] = po.value.split("|"); body.po_number = n; body.line_no = Number(l); }
-    try { const res = await api(`/runs/${run.id}/review`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); toast(action === "approve" ? (res.learned && res.learned.length ? "Approved. Learned: " + res.learned[0] : "Approved and reserved") : "Invoice rejected"); const r = await api("/runs/" + run.id); paintRun(r, r.events); refreshBadge(); announce(action === "approve" ? "Approved" : "Rejected"); }
+    try { const res = await api(`/runs/${run.id}/review`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); toast(action === "approve" ? (res.learned && res.learned.length ? "Approved. Learned: " + res.learned[0] : "Approved and reserved") : "Invoice rejected"); const r = await api("/runs/" + run.id); paintRun(r, r.events); refreshBadge(); announce(action === "approve" ? "Approved" : "Rejected");
+      const waiting = (await api("/runs")).filter(x => x.outcome === "review");
+      if (waiting.length) view.querySelector(".spread .row:last-child").insertAdjacentHTML("afterbegin", `<a class="btn primary" href="#/run/${esc(waiting[0].id)}">Next to review (${waiting.length})</a>`); }
     catch (e) { $("#rv-err").textContent = e.message; }
   };
   const a = $("#rv-approve"), r = $("#rv-reject");
@@ -383,22 +404,23 @@ function reasonChart(rs) {
 }
 
 async function pageRuns() {
-  let filter = "all", q = "";
-  view.innerHTML = `<div class="spread" style="align-items:flex-start"><div><h1>Runs</h1><p class="sub">Every invoice, its decision and the reasons. Open one to see the evidence behind it.</p></div><a class="btn" href="/api/export/runs.csv" download>Export CSV</a></div><div id="impact"></div><div id="kpis" class="kpis">${skeleton(1)}</div><div class="grid2" id="charts"></div>
+  let filter = "all", q = "", limit = 15;
+  view.innerHTML = `<div class="spread" style="align-items:flex-start"><div><h1>Runs</h1><p class="sub">Every invoice, its decision and the reasons. Open one to see the evidence behind it.</p></div><a class="btn" href="/api/export/runs.csv" download>Export CSV</a></div><div id="kpis" class="kpis">${skeleton(1)}</div><div id="impact"></div><div class="grid2" id="charts"></div>
     <section class="card" aria-labelledby="all-h"><div class="spread" style="margin-bottom:10px"><h2 id="all-h" class="sr-only">All runs</h2><div class="chips" id="chips" role="group" aria-label="Filter by outcome"></div><input id="q" type="search" placeholder="Search file, vendor, invoice no." aria-label="Search runs" style="max-width:280px"></div><div id="tbl">${skeleton(4)}</div></section>`;
   let runs = [];
   const paint = () => {
     const list = runs.filter(r => (filter === "all" || r.outcome === filter) && (!q || [r.filename, r.vendor, r.invoice_number].join(" ").toLowerCase().includes(q)));
-    $("#tbl").innerHTML = list.length ? runTable(list) : emptyState(runs.length ? "No runs match" : "No runs yet", runs.length ? "Try another filter or search." : "Upload an invoice or try a sample from the Process page.");
+    $("#tbl").innerHTML = list.length ? runTable(list.slice(0, limit)) + (list.length > limit ? `<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="moreruns">Show ${Math.min(25, list.length - limit)} more <span class="muted">(${list.length - limit} left)</span></button></div>` : "") : emptyState(runs.length ? "No runs match" : "No runs yet", runs.length ? "Try another filter or search." : "Upload an invoice or try a sample from the Process page.");
     bindRows();
+    const mr = $("#moreruns"); if (mr) mr.onclick = () => { limit += 25; paint(); };
     const c = { all: runs.length }; runs.forEach(r => c[r.outcome || r.status] = (c[r.outcome || r.status] || 0) + 1);
     $("#chips").innerHTML = ["all", ...OUTCOME_ORDER].filter(k => c[k] || k === "all").map(k => `<button class="chip ${filter === k ? "on" : ""}" data-k="${k}" aria-pressed="${filter === k}">${k === "all" ? "All" : LABEL[k]} ${c[k] || 0}</button>`).join("");
-    document.querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = b.dataset.k; paint(); });
+    document.querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = b.dataset.k; limit = 15; paint(); });
   };
   const load = async () => {
     const [rs, st, im] = await Promise.all([api("/runs"), api("/stats"), api("/impact")]);
     runs = rs;
-    $("#impact").innerHTML = impactCard(im);
+    $("#impact").innerHTML = impactCard(im) + (st.demo_history ? `<p class="muted" style="margin:-4px 0 14px">${st.demo_history} of these runs are recorded examples from the test set, added when this free server woke up with an empty disk. Your own runs appear above them.</p>` : "");
     $("#kpis").innerHTML = [
       [Math.round(st.touchless_rate * 100) + "%", "Cleared with no human touch"], [secs(st.avg_ms) || "–", "Average processing time"],
       [money(st.held_value), "Waiting on review"], [money(st.reserved_pretax), "Pre-tax reserved on POs"],

@@ -229,6 +229,9 @@ async def security_headers(request, call_next):
 db.init()
 if not db.balances():
     db.seed(reset_runs=False)
+if os.environ.get("PS1_SEED_HISTORY") == "1" and not db.list_runs(1):
+    from . import history
+    threading.Thread(target=history.seed, daemon=True).start()
 STATIC = os.path.join(os.path.dirname(__file__), "static")
 SAMPLES_DIR = os.path.join(config.ROOT, "invoices")
 
@@ -569,6 +572,7 @@ def balances():
 
 @app.get("/api/stats")
 def stats():
+    from . import history
     rs = [summary(r) for r in db.list_runs(1000)]
     done = [r for r in rs if r["status"] in ("completed", "failed")]
     by = {}
@@ -586,7 +590,7 @@ def stats():
                 touchless_rate=(len(touchless) / len(done)) if done else 0,
                 avg_ms=int(sum(r["duration_ms"] or 0 for r in done) / len(done)) if done else 0,
                 held_value=str(held), reserved_pretax=str(spent), top_reasons=sorted(reasons.items(), key=lambda t: -t[1])[:8],
-                second_reader=dict(enabled=llm_reader.available(), max_requests_per_minute=config.GEMINI_RPM, **llm_reader.STATS))
+                second_reader=dict(enabled=llm_reader.available(), max_requests_per_minute=config.GEMINI_RPM, **llm_reader.STATS), demo_history=history.count())
 
 
 @app.get("/api/policy")

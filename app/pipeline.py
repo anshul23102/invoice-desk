@@ -55,7 +55,7 @@ def draft(decision, ex):
     m = re.search(r"Missing: (.*)\.", " ".join(c["detail"] for c in decision["checks"]))
     facts["missing"] = m.group(1) if m else ""
     m = re.search(r"Over by ([\d,\.]+)", " ".join(c["detail"] for c in decision["checks"]))
-    facts["over"] = m.group(1) if m else ""
+    facts["over"] = m.group(1).rstrip(".") if m else ""
     facts["cands"] = "; ".join(f"{c['po_number']} line {c['line_no']}" for c in decision.get("candidates", []) if "po_number" in c)
     facts["buyer"] = "Hexa Retail Pvt Ltd"
     m = re.search(r"in (\w{3}) but \S+ is in (\w{3})", " ".join(c["detail"] for c in decision["checks"]))
@@ -81,10 +81,13 @@ _FAIL_NEXT = {
 }
 
 
+NO_SECOND_READER = set()      # run ids that must not call the AI reader (recorded example history)
+
+
 def process(run_id, path, filename=None):
     t0 = time.time()
     emit = Emitter(run_id)
-    db.update_run(run_id, status="running", versions=dict(pipeline=config.PIPELINE_VERSION, policy=config.POLICY_VERSION, reader="rule-reader+apple-vision" + (f"+{config.GEMINI_MODEL}" if llm_reader.available() else "")))
+    db.update_run(run_id, status="running", versions=dict(pipeline=config.PIPELINE_VERSION, policy=config.POLICY_VERSION, reader="rule-reader" + (f"+{reading.ocr_engine()}" if reading.ocr_engine() else "") + (f"+{config.GEMINI_MODEL}" if llm_reader.available() and run_id not in NO_SECOND_READER else "")))
     try:
         _process(run_id, path, filename, emit, t0)
     except Exception as e:                                     # never leave a run hanging
@@ -232,7 +235,7 @@ def _process(run_id, upload_path, filename, emit, t0):
         emit("verify", "warn", "Tax ID repaired using its character pattern", dict(gstin=ex["vendor_gstin"]))
     ex["reader_flags"] = list(dict.fromkeys((ex.get("reader_flags") or []) + flags + ingest_flags))
     # ---- 4b. second reader (Gemini vision), checked against the rule reader and the independent page text -------------
-    if llm_reader.available() and (config.READ_MODE == "always" or not _confident(ex)):
+    if llm_reader.available() and run_id not in NO_SECOND_READER and (config.READ_MODE == "always" or not _confident(ex)):
         try:
             ex_llm = llm_reader.read(path, tri["n_pages"])
             emit("extract", "ok", f"Second reader ({llm_reader.LAST_MODEL or config.GEMINI_MODEL}) read the page images", _summary(ex_llm))
