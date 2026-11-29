@@ -1,4 +1,4 @@
-"""Generate the PS-1 test set: invoices, reference data, ground truth, manifest, README.
+"""Generate the PS-1 test set: invoices, reference data, ground truth, manifest, TEST_DATA.md.
 
 Run:  .venv/bin/python generator/build.py
 """
@@ -246,5 +246,5 @@ Layouts L1-L5 are `dev` (tune on these). L6-L8 are `test` (never tune on these).
 | Scenario | Layout/split | Variants | Expected | Reasons / flags | What it tests |
 |---|---|---|---|---|---|
 """ + "\n".join(rows) + "\n"
-open(os.path.join(ROOT, "README.md"), "w").write(readme)
+open(os.path.join(ROOT, "TEST_DATA.md"), "w").write(readme)
 print("README written")
