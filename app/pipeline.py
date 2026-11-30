@@ -240,7 +240,7 @@ def _process(run_id, upload_path, filename, emit, t0):
             ex_llm = llm_reader.read(path, tri["n_pages"])
             emit("extract", "ok", f"Second reader ({llm_reader.LAST_MODEL or config.GEMINI_MODEL}) read the page images", _summary(ex_llm))
             tokens = [t for pg in (native + ocr) for l in pg["lines"] for _, t in rule_reader.money_tokens(l)]
-            ex, evs = llm_reader.merge(ex, ex_llm, tokens)
+            ex, evs = llm_reader.merge(ex, ex_llm, tokens, " ".join(l for pg in (native + ocr) for l in pg["lines"]))
             for status, title, detail in evs:
                 emit("verify", status, title, detail)
             ex["reader_flags"] = list(dict.fromkeys((ex.get("reader_flags") or []) + flags + (ex.get("reader_flags") or [])))

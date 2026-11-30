@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "files": 96,
   "situations": 67,
   "decisions_correct": 93,
-  "fields_all_correct": 88,
+  "fields_all_correct": 89,
   "wrong_clearances": 0,
   "unnecessary_holds": 1,
   "unnecessary_hold_files": [

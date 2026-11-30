@@ -266,3 +266,32 @@ def test_real_order_slip_is_recognised_as_a_receipt_not_an_invoice(monkeypatch):
     pipeline.process(rid, REAL_RECEIPT)
     run = db.get_run(rid)
     assert run["outcome"] == "review" and run["decision"]["reason_codes"] == ["NOT_AN_INVOICE_RECEIPT"]
+
+
+def merge_ids(rule_over=None, text="", **llm_over):
+    rule = extraction_from_spec(SC["S01_clean_clearance"]); rule["source_pages"] = ["ocr"]
+    rule.update(rule_over or {})
+    llm = llm_reader.normalise(gemini_json("S01_clean_clearance", **llm_over))
+    return llm_reader.merge(rule, llm, ["60000.00", "10800.00", "70800.00"], text)
+
+
+def test_ocr_reading_a_slash_as_a_letter_is_repaired_from_the_second_reader():
+    ex, ev = merge_ids(dict(invoice_number="NCCI2026/0118"))       # printed NCC/2026/0118; OCR turned the first slash into an I
+    assert ex["invoice_number"] == "NCC/2026/0118" and "INVOICE_NUMBER_OCR_REPAIRED" in ex["reader_flags"] and not ex.get("reader_dispute")
+
+
+def test_a_genuinely_different_invoice_number_is_still_a_dispute():
+    ex, ev = merge_ids(dict(invoice_number="NCC/2026/0119"))
+    assert ex["reader_dispute"] == ["invoice_number"]
+
+
+def test_native_text_is_never_overruled_by_the_slash_repair():
+    ex, ev = merge_ids(dict(invoice_number="NCCI2026/0118", source_pages=["native"]))
+    assert ex.get("reader_dispute") == ["invoice_number"]
+
+
+def test_po_reference_the_ocr_garbled_is_taken_from_the_second_reader_only_if_it_is_in_the_page_text():
+    ex, ev = merge_ids(dict(po_reference=None), text="Invoice # X Due 13 December 2026 POPO-104")
+    assert ex["po_reference"] == "PO-104" and "PO_REFERENCE_FROM_SECOND_READER" in ex["reader_flags"] and not ex.get("reader_dispute")
+    ex, ev = merge_ids(dict(po_reference=None), text="no purchase order printed here")
+    assert ex.get("reader_dispute") == ["po_reference"]

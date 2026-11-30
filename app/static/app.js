@@ -20,7 +20,7 @@ const REASON = {
 const reason = c => REASON[c] || c;
 // Notes worth a human's attention. Routine bookkeeping flags (e.g. both readers agreed) stay out of the way.
 const NOTE = {
-  OCR_AMOUNT_REPAIRED: "OCR slip repaired", EARLY_PAYMENT_DISCOUNT: "Early-payment discount available", TEXT_LAYER_CONFLICT: "Text layer overruled by the page", LLM_PRIMARY: "Gemini read it", LLM_DISCARDED: "Gemini reading rejected",
+  OCR_AMOUNT_REPAIRED: "OCR slip repaired", INVOICE_NUMBER_OCR_REPAIRED: "Invoice number repaired from the page image", PO_REFERENCE_FROM_SECOND_READER: "PO reference taken from the second reader", EARLY_PAYMENT_DISCOUNT: "Early-payment discount available", TEXT_LAYER_CONFLICT: "Text layer overruled by the page", LLM_PRIMARY: "Gemini read it", LLM_DISCARDED: "Gemini reading rejected",
   SUBTOTAL_DERIVED: "Subtotal derived", SUBTOTAL_DERIVED_FROM_INCLUSIVE_TOTAL: "Pre-tax derived from GST-inclusive total", CURRENCY_INFERRED: "Currency assumed",
   CURRENCY_INFERRED_FROM_TAX_ID: "Currency assumed", VENDOR_FUZZY_NAME: "Vendor name near-match", VENDOR_RESOLVED_BY_GSTIN: "Vendor matched by tax ID",
   PO_REFERENCE_NORMALISED: "PO reference reformatted", PO_LINE_MATCHED_BY_WORDING: "PO line matched by wording", BUYER_OTHER_STATE_REGISTRATION: "Other-state GST registration",

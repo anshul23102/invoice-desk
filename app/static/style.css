@@ -274,5 +274,5 @@ details.more{margin-top:10px;border-top:1px solid var(--line2);padding-top:10px}
 details.more>summary{cursor:pointer;font-weight:500}
 
 nav a.minor{color:var(--ink3);font-size:13.5px}
-nav a.minor:first-of-type{margin-left:10px;border-left:1px solid var(--line);border-radius:0 999px 999px 0;padding-left:16px}
+nav a.minor:first-of-type{margin-left:18px}
 nav a.minor.on{color:var(--ink)}

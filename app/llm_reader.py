@@ -306,8 +306,8 @@ def _fix_lines(out, ex_llm, ev):
 IDENTITY = ("vendor_name", "vendor_gstin", "buyer_name", "buyer_gstin", "bank_account", "po_reference")
 
 
-def merge(ex_rule, ex_llm, tokens):
-    out, ev = _merge(ex_rule, ex_llm, tokens)
+def merge(ex_rule, ex_llm, tokens, text=""):
+    out, ev = _merge(ex_rule, ex_llm, tokens, text)
     # Identity fields (who the vendor is, which bank account) are looked up against our records. If the chosen reading's value
     # is garbled, the other reader's value is offered as an ALTERNATE; the policy uses it only if the primary fails to match.
     alt = {}
@@ -320,11 +320,35 @@ def merge(ex_rule, ex_llm, tokens):
     return _fix_lines(out, ex_llm, ev), ev
 
 
-def _merge(ex_rule, ex_llm, tokens):
+def _alnum(s):
+    return re.sub(r"[^A-Z0-9]", "", (s or "").upper())
+
+
+def _separator_misread(rule_no, llm_no):
+    """True when the OCR number equals Gemini's with exactly one separator replaced by a look-alike letter (OCR read '/' as 'I')."""
+    a, b = (rule_no or "").upper(), (llm_no or "").upper()
+    if not a or len(a) != len(b):
+        return False
+    diff = [(x, y) for x, y in zip(a, b) if x != y]
+    return len(diff) == 1 and diff[0][1] in "/-." and diff[0][0] in "IL1|"
+
+
+def _merge(ex_rule, ex_llm, tokens, text=""):
     """Decide what to trust when two readers have read the same page.
     Returns (extraction, events) where events = list of (status, title, detail)."""
     ev = []
     ex_rule = dict(ex_rule)
+    # An identifier one reader lost or garbled is not a disagreement when the other reader's value is explained by the page itself.
+    if ex_rule.get("invoice_number") != ex_llm.get("invoice_number") and "ocr" in (ex_rule.get("source_pages") or []) \
+            and _separator_misread(ex_rule.get("invoice_number"), ex_llm.get("invoice_number")):
+        ev.append(("ok", f"Invoice number repaired: OCR read {ex_rule['invoice_number']}, the page image shows {ex_llm['invoice_number']} (a separator misread as a letter)", {}))
+        ex_rule["invoice_number"] = ex_llm["invoice_number"]
+        ex_rule["reader_flags"] = list(ex_rule.get("reader_flags") or []) + ["INVOICE_NUMBER_OCR_REPAIRED"]
+    po = ex_llm.get("po_reference")
+    if not ex_rule.get("po_reference") and po and len(_alnum(po)) >= 4 and text and _alnum(po) in _alnum(text):
+        ev.append(("ok", f"PO reference {po} taken from the second reader: the OCR text contains it but the rule reader could not isolate it", {}))
+        ex_rule["po_reference"] = po
+        ex_rule["reader_flags"] = list(ex_rule.get("reader_flags") or []) + ["PO_REFERENCE_FROM_SECOND_READER"]
     filled = []
     for k in AMOUNTS:                      # a value only one reader found is not a disagreement: take it if the page text contains it
         if not ex_rule.get(k) and ex_llm.get(k) and tokens and any(tok_match(ex_llm[k], t) for t in tokens):
