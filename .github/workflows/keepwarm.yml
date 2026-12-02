@@ -1,0 +1,12 @@
+name: keep-warm
+# Pings the free Render host so it does not fall asleep before reviewers open it.
+# Delete this file (or disable the workflow) once the case study is judged.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 90 https://invoice-desk-hexx.onrender.com/healthz
