@@ -295,3 +295,22 @@ def test_po_reference_the_ocr_garbled_is_taken_from_the_second_reader_only_if_it
     assert ex["po_reference"] == "PO-104" and "PO_REFERENCE_FROM_SECOND_READER" in ex["reader_flags"] and not ex.get("reader_dispute")
     ex, ev = merge_ids(dict(po_reference=None), text="no purchase order printed here")
     assert ex.get("reader_dispute") == ["po_reference"]
+
+
+def test_overloaded_gemini_gives_up_within_the_time_budget(monkeypatch):
+    """Google answering 503 on every try must cost an invoice seconds, not minutes, and park the model briefly."""
+    clock = [1000.0]
+    monkeypatch.setattr(llm_reader, "_now", lambda: clock[0])
+    monkeypatch.setattr(llm_reader, "_sleep", lambda s: clock.__setitem__(0, clock[0] + s))
+    monkeypatch.setattr(llm_reader, "_last_call", 0.0)
+    monkeypatch.setattr(llm_reader, "_cooldown", {})
+    monkeypatch.setattr(config, "GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(config, "GEMINI_BUDGET", 45.0)
+
+    class R:
+        status_code, text = 503, "overloaded"
+    monkeypatch.setattr(llm_reader.httpx, "post", lambda *a, **k: R())
+    with pytest.raises(llm_reader.ReaderError):
+        llm_reader._call([{"text": "x"}])
+    assert clock[0] - 1000.0 <= 45.0 + 15      # one throttled attempt may overshoot the budget, no more
+    assert all(v > clock[0] for v in llm_reader._cooldown.values())

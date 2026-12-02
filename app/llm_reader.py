@@ -105,7 +105,11 @@ def _call(parts):
     body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"responseMimeType": "application/json", "responseSchema": SCHEMA}}
     errors = []
+    deadline = _now() + config.GEMINI_BUDGET     # the second reader is a bonus; never hold an invoice up for minutes
     for model in config.GEMINI_MODELS:
+        if _now() >= deadline:
+            errors.append("time budget for the second reader used up")
+            break
         if _cooldown.get(model, 0) > _now():
             STATS["skipped_cooling"] += 1
             errors.append(f"{model}: cooling down after quota error")
@@ -113,6 +117,8 @@ def _call(parts):
         waited_429 = False
         attempt = 0
         while attempt < 3:
+            if _now() >= deadline:
+                break
             _throttle()
             try:
                 r = httpx.post(ENDPOINT.format(model=model), json=body, timeout=config.GEMINI_TIMEOUT,
@@ -120,11 +126,13 @@ def _call(parts):
             except httpx.HTTPError as e:
                 errors.append(f"{model}: network error {type(e).__name__}")
                 break
-            if r.status_code == 503 and attempt < 2:
+            if r.status_code == 503:
                 STATS["overloaded"] += 1
-                _sleep(2 * (attempt + 1))
-                attempt += 1
-                continue
+                if attempt < 2:
+                    _sleep(2 * (attempt + 1))
+                    attempt += 1
+                    continue
+                _cooldown[model] = _now() + 60       # overloaded: skip it for a minute instead of retrying on every invoice
             if r.status_code == 429:
                 STATS["rate_limited"] += 1
                 delay = _retry_delay(r.text)

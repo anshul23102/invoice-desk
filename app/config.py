@@ -41,4 +41,5 @@ GEMINI_TIMEOUT = float(os.environ.get("GEMINI_TIMEOUT", "90"))
 READ_MODE = os.environ.get("PS1_READ_MODE", "always")   # always = second reader on every invoice; auto = only when the rule reader is unsure
 
 READERS = [x.strip() for x in os.environ.get("PS1_READERS", "gemini").split(",") if x.strip()]
+GEMINI_BUDGET = float(os.environ.get("GEMINI_BUDGET", "45"))   # seconds one invoice may spend waiting on the second reader
 GEMINI_RPM = float(os.environ.get("GEMINI_RPM", "5"))   # hard ceiling on requests per minute sent to Google (every HTTP attempt counts)
