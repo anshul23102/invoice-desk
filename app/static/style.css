@@ -276,3 +276,6 @@ details.more>summary{cursor:pointer;font-weight:500}
 nav a.minor{color:var(--ink3);font-size:13.5px}
 nav a.minor:first-of-type{margin-left:18px}
 nav a.minor.on{color:var(--ink)}
+
+/* Consistent vertical rhythm: any card or card-row that follows another gets the same 16px gap */
+.grid2+.card,.grid2+.grid2,.grid2+.grid-run,.card+.grid2,.card+.grid-run,.grid-run+.card,.grid-run+.grid2,.kpis+.card,.kpis+.grid2,.impact+.grid2,.impact+.card{margin-top:16px}
