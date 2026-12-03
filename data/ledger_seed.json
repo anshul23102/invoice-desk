@@ -9,7 +9,7 @@
     "gross": "35400.00",
     "status": "cleared",
     "seed_pdf": "seed_invoices/ML-2026-041.pdf",
-    "file_sha256": "f9ab5099a5f00ed0b1b722950894afdb5f49bd808bdf6f78f178989564b2f07a"
+    "file_sha256": "145ebafab221b97bf8d1898692f14680fa30e9f3ed186070fe427866c2a75bc4"
   },
   {
     "vendor_id": "V004",
@@ -21,7 +21,7 @@
     "gross": "59000.00",
     "status": "cleared",
     "seed_pdf": "seed_invoices/BD-077.pdf",
-    "file_sha256": "d7205460a706f9c5ef570ef479b84f16d2a02afd750deff2ce68aa935af3afe5"
+    "file_sha256": "caf6b9e267e1707924fd317e604bb19706bfc85a6e2f79eadbb10f3b5d44a528"
   },
   {
     "vendor_id": "V003",

@@ -32,6 +32,12 @@ TOTAL_PATTERNS = [
     ("tax", re.compile(r"cgst|sgst|igst|^gst\b|\bgst\s*[@\d]|^tax\b|^tax\s*\d|\bvat\b|sales tax|\bcess\b", re.I)),
     ("total", re.compile(r"total|payable|due|balance|grand", re.I)),
 ]
+def _tax_kind(label):
+    """CGST, SGST (UTGST counts as SGST), IGST, or OTHER for a plain 'GST @18%', 'Tax', VAT or cess line."""
+    t = label.lower()
+    return "CGST" if re.search(r"\bcgst\b", t) else "SGST" if re.search(r"\b(?:s|ut)gst\b", t) else "IGST" if re.search(r"\bigst\b", t) else "OTHER"
+
+
 DATE_FORMATS = ["%d/%m/%Y", "%d-%b-%Y", "%d.%m.%Y", "%d %B %Y", "%d %b %Y", "%d/%m/%y", "%d-%m-%Y", "%B %d, %Y", "%b %d, %Y", "%Y-%m-%d",
                 "%Y/%m/%d", "%d-%b-%y", "%d %b %y", "%d.%m.%y", "%d-%m-%y", "%d %b, %Y", "%d %B, %Y"]
 BUYER_LABEL = re.compile(r"^(Bill(?:ed)?\s*To|Buyer(?:\s*\(Bill to\))?|Customer(?:\s*Name)?|Invoiced to|Prepared for|Party|Sold to|M/s\.?|Invoice address|Billing address|To,?)\s*:?\s*$", re.I)
@@ -512,6 +518,7 @@ def _read(pages, merger):
         subtotal=None if (incl or not sub) else sub["tok"],
         tax=None if (incl or not taxes) else f"{sum((D(t['tok']) for t in taxes), D(0)):.2f}",
         tax_rows=[t["tok"] for t in taxes],
+        tax_parts=[dict(type=_tax_kind(t["label"]), amount=t["tok"]) for t in taxes],
         gross=gross["tok"] if gross else None,
         prepaid=pre["tok"] if pre else None,
         amount_due=due["tok"] if due else None,

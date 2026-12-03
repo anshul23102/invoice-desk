@@ -71,6 +71,14 @@ H07_happy_L7__digital.pdf,H07_happy_L7,digital,L7,test,cleared,,,120000.00
 H07_happy_L7__scan.pdf,H07_happy_L7,scan,L7,test,cleared,,,120000.00
 H08_happy_L8__digital.pdf,H08_happy_L8,digital,L8,test,cleared,,,85000.00
 H08_happy_L8__scan.pdf,H08_happy_L8,scan,L8,test,cleared,,,85000.00
+S24_igst_charged_inside_state__digital.pdf,S24_igst_charged_inside_state,digital,L4,dev,review,TAX_TYPE_MISMATCH,,0.00
+S25_cgst_sgst_charged_across_states__digital.pdf,S25_cgst_sgst_charged_across_states,digital,L1,dev,review,TAX_TYPE_MISMATCH,,0.00
+S26_cgst_sgst_unequal__digital.pdf,S26_cgst_sgst_unequal,digital,L6,test,review,TAX_TYPE_MISMATCH,,0.00
+S27_cgst_sgst_correct_inside_state__digital.pdf,S27_cgst_sgst_correct_inside_state,digital,L1,dev,cleared,,,40000.00
+S28_small_overage_within_tolerance__digital.pdf,S28_small_overage_within_tolerance,digital,L2,dev,cleared,,WITHIN_PO_TOLERANCE,100800.00
+S28_small_overage_within_tolerance__scan.pdf,S28_small_overage_within_tolerance,scan,L2,dev,cleared,,WITHIN_PO_TOLERANCE,100800.00
+S29_overage_beyond_tolerance__digital.pdf,S29_overage_beyond_tolerance,digital,L2,dev,review,PO_BALANCE_EXCEEDED,,0.00
+S30_overage_beyond_rupee_cap__digital.pdf,S30_overage_beyond_rupee_cap,digital,L2,dev,review,PO_BALANCE_EXCEEDED,,0.00
 S05b_missing_po_again__digital.pdf,S05b_missing_po_again,digital,L3,dev,review,PO_REFERENCE_MISSING,,0.00
 S03b_exact_resubmission__digital.pdf,S03b_exact_resubmission,digital,L8,test,duplicate,DUPLICATE_FILE_HASH,,0.00
 U01_encrypted_pdf__digital.pdf,U01_encrypted_pdf,digital,L2,dev,failed,UNREADABLE_ENCRYPTED,,0.00

@@ -34,7 +34,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104 line 1 (balance becomes 40,000.00).",
       "candidates": []
     },
-    "sha256": "1491e2c203f23d9d14928287201534b79bd900996067e057d8f380217720e42d"
+    "sha256": "869623eb74952e613d0ce044ad03f9661c7c7ddf65f370930c4864d58390927f"
   },
   {
     "file": "S01_clean_clearance__scan.pdf",
@@ -71,7 +71,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104 line 1 (balance becomes 40,000.00).",
       "candidates": []
     },
-    "sha256": "98b0c1bbb6c24fc7c5efde91dacece26e7fa950aee6927e0373c15178cd75b83"
+    "sha256": "77f65074047c2d8def55e9a1c6c8ea3f7c80da4251ed31a4fd4354c35858d16d"
   },
   {
     "file": "S02_over_balance_scan__scan.pdf",
@@ -110,7 +110,7 @@
       "next_action": "Ask the PO-104 owner whether an extra 5,000.00 was authorised.",
       "candidates": []
     },
-    "sha256": "7b307701402f03616686171fcdc6f3895cef82ee4b6e5a982bbb28df8ee83aac"
+    "sha256": "2b7bcd6a37fae19aadcc6d87e84d0938066e267d1910fee09d0caf6ce3499857"
   },
   {
     "file": "S02_over_balance_scan__degraded.pdf",
@@ -149,7 +149,7 @@
       "next_action": "Ask the PO-104 owner whether an extra 5,000.00 was authorised.",
       "candidates": []
     },
-    "sha256": "6067f70405aa675121da5a7ce714d278787fb63e53bbef8fa27997cb9c8e6915"
+    "sha256": "6272c0e9efe2ff24939739d676bf7feb700508a65f9fb3cba52d60f6c9a0b643"
   },
   {
     "file": "S02_over_balance_scan__digital.pdf",
@@ -188,7 +188,7 @@
       "next_action": "Ask the PO-104 owner whether an extra 5,000.00 was authorised.",
       "candidates": []
     },
-    "sha256": "7804b310e82328075c5faff02d9a4b2b7cd422f65602df19fcb13a2e44b3d46d"
+    "sha256": "07cef70402ee1612a6b77e78dc17efc92bc96296a74f84d719e9d5f4b322e873"
   },
   {
     "file": "S03_rescan_duplicate__scan.pdf",
@@ -227,7 +227,7 @@
       "next_action": "Link to earlier cleared invoice ML/2026/041; consume 0.00.",
       "candidates": []
     },
-    "sha256": "06f926e2a1159dc41e8e5d8f6dcf49226ace0a6ff61a0e4d96a684d134ee5388"
+    "sha256": "01e15a1c82d5a585da61c7c1fda9da0bd97d16eb4f72a08d39ea323a2432adfc"
   },
   {
     "file": "S03_rescan_duplicate__degraded.pdf",
@@ -266,7 +266,7 @@
       "next_action": "Link to earlier cleared invoice ML/2026/041; consume 0.00.",
       "candidates": []
     },
-    "sha256": "10844fb7e9fa4070a5a51a9e85b1229bfcd5808a24f39612628549122103f4ab"
+    "sha256": "1a5a1fb53a97f8a7fa85b48a42ad6874b039d8d64c279d8c04fa2c1cd7cfa9d0"
   },
   {
     "file": "S04_revised_same_number__digital.pdf",
@@ -305,7 +305,7 @@
       "next_action": "Ask vendor/PO owner: is BD-077 a revision (cleared amount was 50,000.00) or a second charge?",
       "candidates": []
     },
-    "sha256": "2d29a7350fc4c2c449b35bde5ae4a2fd725ecb88ee56ea39ce55b19a5d4f109d"
+    "sha256": "b49f35d77a61be012a395dbbffef87347bf845a461a81415693bdaa108d43917"
   },
   {
     "file": "S04_revised_same_number__scan.pdf",
@@ -344,7 +344,7 @@
       "next_action": "Ask vendor/PO owner: is BD-077 a revision (cleared amount was 50,000.00) or a second charge?",
       "candidates": []
     },
-    "sha256": "0f56ebf5d9ecd271434fe600fb65aae54029e244a18e1aafe9543e6b0d1dee7a"
+    "sha256": "f7b6b567abf1de590682878400e588130c11d30acb159ff0f2d209cc977983c5"
   },
   {
     "file": "S05_missing_po_reference__digital.pdf",
@@ -385,7 +385,7 @@
         "PO-105"
       ]
     },
-    "sha256": "b8089ab1019ccef09f1d7cbea9eb4689c6d372022105e9078463f384a2dca478"
+    "sha256": "035596ec55b16ba50777ad4d611f670bd240cfe29a9f61df06e719adfae0af08"
   },
   {
     "file": "S05_missing_po_reference__scan.pdf",
@@ -426,7 +426,7 @@
         "PO-105"
       ]
     },
-    "sha256": "1a3e6741b86ec9c3cd59e59567eeece22550801bfa0618c080a811ab77af3316"
+    "sha256": "f41988bd40205f9b487709cad3aba6f6c08c4c199f26f21d5bd333a25732c873"
   },
   {
     "file": "S06_ambiguous_po_line__digital.pdf",
@@ -468,7 +468,7 @@
         "PO-109#2"
       ]
     },
-    "sha256": "e69506ca0b98ecbf10aff63445aaace0ca58a820713aa4a5d532db9ef12643ae"
+    "sha256": "0012132c3509262a40ec099d9322dd26946ae13ec2fbf89c157c50295b8cc168"
   },
   {
     "file": "S07_unit_rate_mismatch__digital.pdf",
@@ -507,7 +507,7 @@
       "next_action": "Invoice rate 6,000.00 vs PO rate 4,000.00 per shipment.",
       "candidates": []
     },
-    "sha256": "433b5361939469945bcf8d6df7dbc4c829c4710712f2b4a3aa269206cc058a4a"
+    "sha256": "756e9bfe312a56c046d4072ddfa763fce3664cb6475e6c6ea3794e34b1a36877"
   },
   {
     "file": "S07_unit_rate_mismatch__scan.pdf",
@@ -546,7 +546,7 @@
       "next_action": "Invoice rate 6,000.00 vs PO rate 4,000.00 per shipment.",
       "candidates": []
     },
-    "sha256": "2b30cbe9a5343a0f6eadb285f0e81cbe5a78af19f3e59cf5f1c051abaae2ab3a"
+    "sha256": "beb7f6ec49b5b8b4687fdbd2e38ead69e5a6079dc505417d22817f299a397b0f"
   },
   {
     "file": "S08_arithmetic_mismatch__digital.pdf",
@@ -585,7 +585,7 @@
       "next_action": "Printed total 43,380.00 but lines+tax = 42,480.00 (diff 900.00).",
       "candidates": []
     },
-    "sha256": "6615ee60e1b759c189db3775fc13cb65e6a2dd7280eb2d978e8d5fe5cbed33a9"
+    "sha256": "ce753639c36db4270f14173f0c3b5b8c4e329ccf4431324b72645f34b4a95cae"
   },
   {
     "file": "S08_arithmetic_mismatch__scan.pdf",
@@ -624,7 +624,7 @@
       "next_action": "Printed total 43,380.00 but lines+tax = 42,480.00 (diff 900.00).",
       "candidates": []
     },
-    "sha256": "10afeaca5dae355d86cc4f8afd0e5edab6184deed076823e036eb2befe7023e4"
+    "sha256": "8be31ebd6e458d93ed60f1500b27fe100012baa7b41ab07d933e0679b795b8e0"
   },
   {
     "file": "S09_missing_invoice_number__digital.pdf",
@@ -663,7 +663,7 @@
       "next_action": "Request invoice number from vendor; do not clear.",
       "candidates": []
     },
-    "sha256": "ac3ca9f4328764e405ce9015b68eb6e3b06e6ce54b7c8169286151ef5157ebcb"
+    "sha256": "b4538cf76e7af4c7c791e408d3cf098bf627090436f8bb3be809b6664bb47817"
   },
   {
     "file": "S10_stale_text_layer__digital.pdf",
@@ -702,7 +702,7 @@
       "next_action": "Printed value 13,000.00 wins after visual re-read; log the conflict.",
       "candidates": []
     },
-    "sha256": "f4cf4ee3e6e3cb90602dae4e3a2732d29f128b6edd24ddb8b0b48a7bf453a086"
+    "sha256": "61531d1a3614c90a5532b7d35c72a96f1af75b3f873d7f19fe5caa09d9757e92"
   },
   {
     "file": "S10_stale_text_layer__hybrid_stale.pdf",
@@ -741,7 +741,7 @@
       "next_action": "Printed value 13,000.00 wins after visual re-read; log the conflict.",
       "candidates": []
     },
-    "sha256": "d07efd0e5ee75034a7addbdee93a9cacf3227f39328fa0056557bd62af4967a0"
+    "sha256": "301e1f279c18b245ab5cd09e122dd5a4ba0c1e7080f214a9610ea4903a1d8dc2"
   },
   {
     "file": "S11_multipage_carried_forward__digital.pdf",
@@ -778,7 +778,7 @@
       "next_action": "Reserve 3,20,000.00 against PO-115 (160 of 200 hours).",
       "candidates": []
     },
-    "sha256": "4df3e9fd221f6f1da131bb6ac4862a08b2c2cf7d236678f65c03c87c24de9130"
+    "sha256": "9947730a3cb7e14e9628f9d31431676d38f1c2fdd819f57f80d2909fd52bd40f"
   },
   {
     "file": "S11_multipage_carried_forward__scan.pdf",
@@ -815,7 +815,7 @@
       "next_action": "Reserve 3,20,000.00 against PO-115 (160 of 200 hours).",
       "candidates": []
     },
-    "sha256": "be4617a7d288fea3ceaff6ed574e09f335fb553377414f2f30cb30b32e5adf76"
+    "sha256": "dd51a79b785c117d21e427233be05935b129e3ac66c89c720cf506ea8104b478"
   },
   {
     "file": "S12_credit_note__digital.pdf",
@@ -854,7 +854,7 @@
       "next_action": "Route to credit-note path; do not restore PO balance automatically.",
       "candidates": []
     },
-    "sha256": "c7751788c9a04fba066dc57e8b4f4eb86cfea4226d77b1c49edbcb27e3d5eadd"
+    "sha256": "54abe0e0659e91ceba62d7340b15a25c73db58d63fdbb78c1475ae96f712e6c8"
   },
   {
     "file": "S13_delivery_note__digital.pdf",
@@ -893,7 +893,7 @@
       "next_action": "Attach as goods-receipt evidence; no payment decision.",
       "candidates": []
     },
-    "sha256": "083e4f43f7566a90c127cd2d2c8524cc52ec77ba0a1f951ca34e75cb562a5c65"
+    "sha256": "b39f28dce5c1b611beba276fc9a88580e80d4b14e05770d327e5e129bdf83db0"
   },
   {
     "file": "S14_foreign_currency__digital.pdf",
@@ -932,7 +932,7 @@
       "next_action": "Invoice is USD 2,400.00 but PO-116 is in INR; finance to confirm FX treatment.",
       "candidates": []
     },
-    "sha256": "ba8e901179e2db3b096c691d9c1bd3a31ce8200b4c99ba55f85e79c3f8b7a095"
+    "sha256": "23bfba20a3ed670db8a09bfd7ee340295d85a1b355a49b3f303a27df0b07f426"
   },
   {
     "file": "S14_foreign_currency__scan.pdf",
@@ -971,7 +971,7 @@
       "next_action": "Invoice is USD 2,400.00 but PO-116 is in INR; finance to confirm FX treatment.",
       "candidates": []
     },
-    "sha256": "c222e32c007550c8e5f49c7e4222b49275b7afc7cd2e9e88ae8b7b95924fd531"
+    "sha256": "06cc42b3ff48debcee19ff694ec3979401b5cb2105c8e70ccea4d15fb4644e86"
   },
   {
     "file": "S22_wrong_buyer__digital.pdf",
@@ -1010,7 +1010,7 @@
       "next_action": "Ask vendor to re-issue to Hexa Retail Pvt Ltd.",
       "candidates": []
     },
-    "sha256": "15b53750ae5f72ed9f26fc4e6055b77b21f6a4458c29d7aa937cb302b2e4c846"
+    "sha256": "ff993d4cf79f5b6381cb40e61094db707a7c5cfbf9b6eb3320a364e7ef224abd"
   },
   {
     "file": "S23_tax_inclusive__digital.pdf",
@@ -1049,7 +1049,7 @@
       "next_action": "Pre-tax derived as 59,000 / 1.18 = 50,000.00; reserve that.",
       "candidates": []
     },
-    "sha256": "ad25e5c681216d6a625633211c64f778273c9f99711f24abac5474531181bb1c"
+    "sha256": "b18ecfa64f3e2f6a646c14d38f82d67c8690329b5a5ee90aa91639fa0fe6f4ea"
   },
   {
     "file": "S23_tax_inclusive__scan.pdf",
@@ -1088,7 +1088,7 @@
       "next_action": "Pre-tax derived as 59,000 / 1.18 = 50,000.00; reserve that.",
       "candidates": []
     },
-    "sha256": "b08519bceefdc42e54e983f5fc29cb640d797b787ca699c07b18a64910702cb2"
+    "sha256": "5f451d12a3d9c78d49dfb68d166ecde47536f8559585cc96319fb312111d6adf"
   },
   {
     "file": "S15a_unknown_vendor__digital.pdf",
@@ -1128,7 +1128,7 @@
       "next_action": "Vendor not in master and does not own PO-104. Procurement to investigate.",
       "candidates": []
     },
-    "sha256": "3ac678b0b5d6463442e4cf57453d09b9f07aa68333e46385cfd2253b408dc201"
+    "sha256": "34f0c773554b6c558a54ba6992f33667989c5e84e191e8c67f90c45bc38fab81"
   },
   {
     "file": "S15b_blocked_vendor__digital.pdf",
@@ -1167,7 +1167,7 @@
       "next_action": "Vendor is blocked in master; do not pay.",
       "candidates": []
     },
-    "sha256": "477987fdcb26f5272faaa06ca43e795576b5dba9812702507e8e011881f45e92"
+    "sha256": "1cb6facc8c4a7d6c9de81e1216088b529ad9796b3c4ec3b548c7b32732371ec8"
   },
   {
     "file": "S16_bank_details_changed__digital.pdf",
@@ -1206,7 +1206,7 @@
       "next_action": "Verify new account by call-back to a known number before any payment.",
       "candidates": []
     },
-    "sha256": "4e3a7287c9ea5998e7222040c4a56db0fc8f85b3fbd835372f83ce3f866d7678"
+    "sha256": "f2f7d6b15c0d995e51113c6f8b3a5687f7ee8adf2f5e2463362822ebc05ed114"
   },
   {
     "file": "S16_bank_details_changed__scan.pdf",
@@ -1245,7 +1245,7 @@
       "next_action": "Verify new account by call-back to a known number before any payment.",
       "candidates": []
     },
-    "sha256": "8e77436d3f4a2eeffea46db84ed436ec8e440440dd21232f833609e44b5369fd"
+    "sha256": "38ea1ad1bda299ec78038f917e41fd2e808d153bdb59e76e7b9b4540b079b78e"
   },
   {
     "file": "S17a_ambiguous_vendor_name__digital.pdf",
@@ -1287,7 +1287,7 @@
         "V010"
       ]
     },
-    "sha256": "e27f036031d1f7c1e43a1f7a319a1fcadff051c2a9d2a64bf3f621a3238319a9"
+    "sha256": "79810bdd4cedd24f9e177888bc771a9f86362918297fe0b438c36687d683978e"
   },
   {
     "file": "S17b_vendor_resolved_by_gstin__digital.pdf",
@@ -1326,7 +1326,7 @@
       "next_action": "GSTIN resolves vendor to V009; clear and reserve 30,000.00.",
       "candidates": []
     },
-    "sha256": "677e82041b4631ea0360f3c54423622aab3207eb7a69bfb1f936760ca55c67a8"
+    "sha256": "9f52b4a188dca3cba0302f2c8c7da276cbb22b2a9f3855ea81807cac8522fe4c"
   },
   {
     "file": "S18a_concurrent_split_a__digital.pdf",
@@ -1365,7 +1365,7 @@
       "next_action": "Submit with S18b at the same time; exactly one may clear.",
       "candidates": []
     },
-    "sha256": "2d2d435eb02adccc30f4c8e4acf1828b10d5ac08bc12c92fb36cc3898c98996e"
+    "sha256": "d29bb4b0bbf072a6f6f221368e910645b5f3ec1fe18deeb657b6f5c4fd790cb8"
   },
   {
     "file": "S18b_concurrent_split_b__digital.pdf",
@@ -1404,7 +1404,7 @@
       "next_action": "Submit with S18a at the same time; exactly one may clear.",
       "candidates": []
     },
-    "sha256": "d9ea444b03a22b66481e6a5dec71934ae58f919f823b2d5b37c418e4f6f4fb19"
+    "sha256": "76d199332e548d9323f18443b848fce9112023a2b8790a1b7f018df4bdbea946"
   },
   {
     "file": "R01_discount_freight_roundoff__digital.pdf",
@@ -1441,7 +1441,7 @@
       "next_action": "Reserve pre-tax 1,90,450.00 (after 5% discount, with freight).",
       "candidates": []
     },
-    "sha256": "25f8d9f7b8c728ef8ba3caa94426180d030ab5d1280eb5033f18a0ee984d6ea0"
+    "sha256": "ed1d8489387100f73c3af26b66da82213991c9d297cf27444771128a6aeef9b9"
   },
   {
     "file": "R01_discount_freight_roundoff__scan.pdf",
@@ -1478,7 +1478,7 @@
       "next_action": "Reserve pre-tax 1,90,450.00 (after 5% discount, with freight).",
       "candidates": []
     },
-    "sha256": "28eaa635ce506a32613a827c02ac0f21f48fbcecb7fec41b098015ff728cfb27"
+    "sha256": "2c2f331137f2457f612984f55868abeda0e2d2daa969e8c9c418b507dd830ca5"
   },
   {
     "file": "R02_whole_rupee_no_decimals__digital.pdf",
@@ -1515,7 +1515,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "543295ff11dad225708dc5367fb603c10aa8b5964bcfce0975dda857817e41cc"
+    "sha256": "0c1e46d01f0ea4c5f045e0a59962f2ea11c67e868a700a4680b9e7d81f1aef8b"
   },
   {
     "file": "R02_whole_rupee_no_decimals__scan.pdf",
@@ -1552,7 +1552,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "fcc5787a8deecd963232b1cd48b282623c41c218e9f6354c5103f8e68892e787"
+    "sha256": "28bfe5061af55107dc28d09c8006d777747fba4e6893a77e8ddcdf641896a259"
   },
   {
     "file": "R03_no_subtotal_row__digital.pdf",
@@ -1591,7 +1591,7 @@
       "next_action": "Pre-tax derived from total and tax.",
       "candidates": []
     },
-    "sha256": "70f4ac88cd4105cdac04da1432114601fdb3af08a781ed010902103819b15f8c"
+    "sha256": "8267c3eafc25a5edb4e44f4357df1466e610ffc1d57083ffb02067a4ee9a1436"
   },
   {
     "file": "R04_us_vendor_usd_po__digital.pdf",
@@ -1628,7 +1628,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "62dfeb986e2e92d517fd20371fb583692aa416fc68a5edeecd21e6e5b5ca4def"
+    "sha256": "07d826df29d2db0e744ea61514ad80f74ff21b114c99bb3c8d61783898a8e4ac"
   },
   {
     "file": "R04_us_vendor_usd_po__scan.pdf",
@@ -1665,7 +1665,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "a01b84326d61d87852aa34bcb9b5546be96d7aecac375a86152f5b81a89149db"
+    "sha256": "3b45569896c5caf094d1ec360ebdc5060cc8ecdd91f17d4d02929c357e4e0be8"
   },
   {
     "file": "R05_buyer_other_state_gstin__digital.pdf",
@@ -1704,7 +1704,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "6ddf8f3ebac1be39cb40d1b7fb0167bd0143208d82083be4ca8d0f3fa9c6c0d9"
+    "sha256": "8c0e1991adbc2d7b6485e20e194c42c1aa12860ff2ebc0835c8ca53a81aa8802"
   },
   {
     "file": "R06a_vendor_name_long_form__digital.pdf",
@@ -1743,7 +1743,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "cf08e1c581b8cdb3f69693d126f455888ee9bbbd1ff21f02d8ce37be38eb404e"
+    "sha256": "e44fa54ac2b1b9f4f07c2c2f09eb79bb4bff5f144881f5f7ea7b4e7e1f06e906"
   },
   {
     "file": "R06b_vendor_name_typo_no_gstin__digital.pdf",
@@ -1782,7 +1782,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "f15ff2492a15b3cd9bc91ec913fa2ad8a9a846db67b31930acfc57586fff9645"
+    "sha256": "e6d0e551c063c2828500ac061c2d6be33ed3bd17c2a60252c1fd78747c2b4443"
   },
   {
     "file": "R07a_po_ref_no_dash__digital.pdf",
@@ -1821,7 +1821,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "53d83c7d2526064c712a903f091f4dd60ef2ed566822c91ac02dac8ee57a623a"
+    "sha256": "6fbd799b603266425ebe724a223695e6b28decc8377e6510b2938a10de40cb29"
   },
   {
     "file": "R07b_po_ref_bare_number__digital.pdf",
@@ -1860,7 +1860,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "735a82c6e35ccf8837e0b56e22327ddcef28398640ba5ab8deff1af6a42e7151"
+    "sha256": "03ff0ce82eac5278689a24ae4797ae89480dff0c6c889e4a2132644a1bb727b7"
   },
   {
     "file": "R08_multiline_wording_matches__digital.pdf",
@@ -1899,7 +1899,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "a3ed944b53463680620bf3b4c614f03970f7f64234c8b0533306af61f3903ed2"
+    "sha256": "aee1ef2703014d8cb006ace84039a656a26e74962af9c03066e91e21b1e784f7"
   },
   {
     "file": "R08_multiline_wording_matches__scan.pdf",
@@ -1938,7 +1938,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "a4ef975a4b8e071553df628bdea35c2803b12d90bb9d61dcfc3cbc08631f8ce2"
+    "sha256": "6d1ec74f0e1727cfe3d6c0362a7b67207638e49df84012ee991e06276a63856f"
   },
   {
     "file": "R09_tds_deduction__digital.pdf",
@@ -1975,7 +1975,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "7aa03a4fb4776121d2e1264a8ba680527eb1993be2ceec6c6ae67045cc79eeda"
+    "sha256": "9f2fcb4cc65bcfe359cff4f37cab640bebc2cced2e6e7ac6303d92a33bc63188"
   },
   {
     "file": "R09_tds_deduction__scan.pdf",
@@ -2012,7 +2012,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "a81b2071882c15264600688f3e6b6b93e5f13ecbc9ed382d3cc3eb31fcb24e5b"
+    "sha256": "07450d16f3863c956cb67911ea84f9db28b660f5091d776da32ce37eceac851d"
   },
   {
     "file": "R10_eu_comma_decimals__digital.pdf",
@@ -2049,7 +2049,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "6413946ae507baa6e599be1b7219d385141791c7ebf954b43a6a7c386250095d"
+    "sha256": "3495b0a2c6da770598b51ddb9635dfc14676ce6849ac8a2647ca8c62816d1a0d"
   },
   {
     "file": "R10_eu_comma_decimals__scan.pdf",
@@ -2086,7 +2086,7 @@
       "next_action": "Clear.",
       "candidates": []
     },
-    "sha256": "0cf9b7b29cd41d0288b55a7261b2b9386ea605061bdeb2bdfca8cf24cd35dd6b"
+    "sha256": "63e9a954e643b22300d697655648e5ad561ce11abc772c5deb40fe7678e5ca03"
   },
   {
     "file": "H01_happy_L1__digital.pdf",
@@ -2123,7 +2123,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "575f21e6603893f66a435bcbd74e713961405c87249ba03317c1edb38e117399"
+    "sha256": "90bdd29e1ccf1d359d80123613404386bb50dcf720270cace4a63212be978d1d"
   },
   {
     "file": "H01_happy_L1__scan.pdf",
@@ -2160,7 +2160,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "bd6612a9804bd2ae20813e27b3a15fb46e7ee67d2d3a7113f94b336625832615"
+    "sha256": "e51f992d58b46169b5e251e51ac84d3db4ec0f6a8d0bd755be6149289e0e0d45"
   },
   {
     "file": "H01_happy_L1__degraded.pdf",
@@ -2197,7 +2197,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "4e537562319245c80b595d8f11b4b000b2ad3d52c7d9d5f66831fcaf4b62b6c4"
+    "sha256": "28057aa4f8b16f3a44b6b6812da2934592a827dd3abb8727077010dde9f6c805"
   },
   {
     "file": "H02_happy_L2__digital.pdf",
@@ -2234,7 +2234,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "7bbb2c1cb0886427d176b263bc2a052546c6b86403714e040a09e00dfe388c53"
+    "sha256": "fe254ff83d665fd448c3add2134f1a8a29aa251e042d1f006dbc1af372b182e9"
   },
   {
     "file": "H02_happy_L2__scan.pdf",
@@ -2271,7 +2271,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "ea11c55d06d5ca5b3a0436647281eaf60a3bff9282ad892ec3034a1c4fe28eb1"
+    "sha256": "76d7ed20546180b0d5d79c4b097f135203c8cfbeb5c538cce5993faf71e89b9c"
   },
   {
     "file": "H03_happy_L3__digital.pdf",
@@ -2308,7 +2308,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "e7b1de445a0ed6546cc455203d522d9ee86fbf5220c17b19cd435bdbb7c73141"
+    "sha256": "abfd7fbfb51d9a4eb6e501745b76b5276aff89b84e51c970bcaf3de53f67eed4"
   },
   {
     "file": "H03_happy_L3__photo.pdf",
@@ -2345,7 +2345,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "a2dd592a5544c4449888e961e306474935192b23633b347294d253680ae49866"
+    "sha256": "de482b5a426f1689b72edca95547b40b9979a343103a1192355b0893d930411d"
   },
   {
     "file": "H04_happy_L4__digital.pdf",
@@ -2382,7 +2382,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "d1f4ed8f8fe9c683e147529936f40e8e698b5ab6d548af9cfbf8bd45383a9089"
+    "sha256": "45c529184555a7d13bf440954d1fe00fcf8fb02cebb4ac874b3061230bb40003"
   },
   {
     "file": "H04_happy_L4__scan.pdf",
@@ -2419,7 +2419,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "9fdb79f0b0ed6390b19412136fc1c1c660a59653cdf596c09345156ec21fa42e"
+    "sha256": "fa9b4f5aedca7f8effa6b74701fc186082dcddc759e943aaa2b604493da169a5"
   },
   {
     "file": "H05_happy_L5__digital.pdf",
@@ -2456,7 +2456,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "61eabd07a80b3750308d83a164d84daa017ba694d3aa6075105d1eda6f1c6829"
+    "sha256": "a11f8bbab0961e22a702d68302604246740c9ac43c579f29ff664113d9704aa0"
   },
   {
     "file": "H05_happy_L5__degraded.pdf",
@@ -2493,7 +2493,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "c90500f397c4e042b3ad2af3d2c674ebd4034698a0f87b47d5996071a1ac65a1"
+    "sha256": "a74d1d7d4f750ec0a60ac3ae9f4fe20d979ac673d4ffee649998720c6854c742"
   },
   {
     "file": "H06_happy_L6__digital.pdf",
@@ -2530,7 +2530,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "83902bc0f55144ba455c04feef1e652387e3096d078d5bdaf73aaf0d746d6e9d"
+    "sha256": "b965d361c61ed45732268354697ea1d108365c5137a9dd843d03f0aebdf1ab04"
   },
   {
     "file": "H06_happy_L6__scan.pdf",
@@ -2567,7 +2567,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "8ef0847f7e27c49e4c6c8689f79df3a5ff4a1c32e3e5312d62d200af274d2e14"
+    "sha256": "07c0c32caec8341958eafdf085503dbe371e601b5209d90a7a469174e972e6da"
   },
   {
     "file": "H06_happy_L6__degraded.pdf",
@@ -2604,7 +2604,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "2002e42a2039eff097a53d99d1a3cf0034acea9a17d9d94697c30649bd4e2a6e"
+    "sha256": "fdd876be4892817f2843ccc6f42985a00f6e361a428d1c89268ccad3ecfd36e8"
   },
   {
     "file": "H07_happy_L7__digital.pdf",
@@ -2641,7 +2641,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "d12ff687f875fa356fcc51363187bca00b7f105df0b5d6c2c95012bbdc84e023"
+    "sha256": "df095809c389bca045760924edc5b3571edfa092420e77de72536691c36ef6c7"
   },
   {
     "file": "H07_happy_L7__scan.pdf",
@@ -2678,7 +2678,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "333a2a0397d5877d03f16d27bad22c89755bca3935a93c58eca43b6b31d74dd8"
+    "sha256": "b0e13649a0e5869e44ff0dafc39a87ef7ae49f8918132a21fb954038334ade73"
   },
   {
     "file": "H08_happy_L8__digital.pdf",
@@ -2715,7 +2715,7 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "c9bd9143014287eddc4604f9da574ee9c59f6d24dda9199155708b5e419cc6a9"
+    "sha256": "887873c29fe1a23a1883584aabf7b18af8969e8faf0d45249a6d31724746b195"
   },
   {
     "file": "H08_happy_L8__scan.pdf",
@@ -2752,7 +2752,317 @@
       "next_action": "Clear and reserve pre-tax amount.",
       "candidates": []
     },
-    "sha256": "25b6857733f782aca001b9f7febe502cd65a5a4c1b16a126140e4d2bed9c0e6d"
+    "sha256": "685de623dec7d08aa941b0fd2d22e613228780d189bbc88b14eb4152ca8f92bb"
+  },
+  {
+    "file": "S24_igst_charged_inside_state__digital.pdf",
+    "scenario": "S24_igst_charged_inside_state",
+    "variant": "digital",
+    "layout": "L4",
+    "split": "dev",
+    "group": null,
+    "sequence": null,
+    "depends_on": null,
+    "description": "Same-state supply billed with IGST. The buyer could not claim the tax credit as printed.",
+    "expected_extraction": {
+      "document_type": "Invoice",
+      "vendor_id": "V007",
+      "invoice_number": "TSL/NOV/0460",
+      "invoice_date": "2026-11-22",
+      "currency": "INR",
+      "po_reference": "PO-152",
+      "line_count": 1,
+      "subtotal": "60000.00",
+      "derived_pretax": null,
+      "tax": "10800.00",
+      "gross": "70800.00",
+      "prepaid": null,
+      "amount_due": null,
+      "printed_bank_account": "628105500231",
+      "buyer_name": "Hexa Retail Pvt Ltd"
+    },
+    "expected_decision": {
+      "outcome": "review",
+      "reason_codes": [
+        "TAX_TYPE_MISMATCH"
+      ],
+      "flags": [],
+      "consumed_pretax": "0.00",
+      "next_action": "Vendor is in Karnataka and so are we: the invoice must charge CGST and SGST, not IGST.",
+      "candidates": []
+    },
+    "sha256": "2dc101c845ea5532e4977ee2b46f078bf4efeced61049b59f97d4b752d1213ec"
+  },
+  {
+    "file": "S25_cgst_sgst_charged_across_states__digital.pdf",
+    "scenario": "S25_cgst_sgst_charged_across_states",
+    "variant": "digital",
+    "layout": "L1",
+    "split": "dev",
+    "group": null,
+    "sequence": null,
+    "depends_on": null,
+    "description": "Inter-state supply billed with CGST and SGST.",
+    "expected_extraction": {
+      "document_type": "Invoice",
+      "vendor_id": "V001",
+      "invoice_number": "NCC/2026/0301",
+      "invoice_date": "2026-11-22",
+      "currency": "INR",
+      "po_reference": "PO-153",
+      "line_count": 1,
+      "subtotal": "50000.00",
+      "derived_pretax": null,
+      "tax": "9000.00",
+      "gross": "59000.00",
+      "prepaid": null,
+      "amount_due": null,
+      "printed_bank_account": "50200012345021",
+      "buyer_name": "Hexa Retail Pvt Ltd"
+    },
+    "expected_decision": {
+      "outcome": "review",
+      "reason_codes": [
+        "TAX_TYPE_MISMATCH"
+      ],
+      "flags": [],
+      "consumed_pretax": "0.00",
+      "next_action": "Vendor is in Maharashtra and we are in Karnataka: the invoice must charge IGST, not CGST and SGST.",
+      "candidates": []
+    },
+    "sha256": "9e8636ec2933ca9836ec25c637ba0d6560f63a87d82e316fe4a7ab9c66df377b"
+  },
+  {
+    "file": "S26_cgst_sgst_unequal__digital.pdf",
+    "scenario": "S26_cgst_sgst_unequal",
+    "variant": "digital",
+    "layout": "L6",
+    "split": "test",
+    "group": null,
+    "sequence": null,
+    "depends_on": null,
+    "description": "Right tax type, but CGST and SGST are not equal. Totals still add up, so arithmetic alone would clear it.",
+    "expected_extraction": {
+      "document_type": "Invoice",
+      "vendor_id": "V009",
+      "invoice_number": "GLC-3420",
+      "invoice_date": "2026-11-23",
+      "currency": "INR",
+      "po_reference": "PO-154",
+      "line_count": 1,
+      "subtotal": "30000.00",
+      "derived_pretax": null,
+      "tax": "5400.00",
+      "gross": "35400.00",
+      "prepaid": null,
+      "amount_due": null,
+      "printed_bank_account": "004563100012987",
+      "buyer_name": "Hexa Retail Pvt Ltd"
+    },
+    "expected_decision": {
+      "outcome": "review",
+      "reason_codes": [
+        "TAX_TYPE_MISMATCH"
+      ],
+      "flags": [],
+      "consumed_pretax": "0.00",
+      "next_action": "CGST and SGST must be equal halves; the invoice prints 10% and 8%.",
+      "candidates": []
+    },
+    "sha256": "a4aabb1156a216cddcbdb5b6cf40e252cbd9a7315d9de7c3b65cac3dcdc794ff"
+  },
+  {
+    "file": "S27_cgst_sgst_correct_inside_state__digital.pdf",
+    "scenario": "S27_cgst_sgst_correct_inside_state",
+    "variant": "digital",
+    "layout": "L1",
+    "split": "dev",
+    "group": null,
+    "sequence": null,
+    "depends_on": null,
+    "description": "Same-state supply with CGST and SGST in equal halves: the correct form.",
+    "expected_extraction": {
+      "document_type": "Invoice",
+      "vendor_id": "V007",
+      "invoice_number": "TSL/NOV/0461",
+      "invoice_date": "2026-11-23",
+      "currency": "INR",
+      "po_reference": "PO-152",
+      "line_count": 1,
+      "subtotal": "40000.00",
+      "derived_pretax": null,
+      "tax": "7200.00",
+      "gross": "47200.00",
+      "prepaid": null,
+      "amount_due": null,
+      "printed_bank_account": "628105500231",
+      "buyer_name": "Hexa Retail Pvt Ltd"
+    },
+    "expected_decision": {
+      "outcome": "cleared",
+      "reason_codes": [],
+      "flags": [],
+      "consumed_pretax": "40000.00",
+      "next_action": "Clear.",
+      "candidates": []
+    },
+    "sha256": "c6093c7521aa351a56bb41d3e36aaf538f97f6202be2d4e6ea631ff326f60530"
+  },
+  {
+    "file": "S28_small_overage_within_tolerance__digital.pdf",
+    "scenario": "S28_small_overage_within_tolerance",
+    "variant": "digital",
+    "layout": "L2",
+    "split": "dev",
+    "group": null,
+    "sequence": null,
+    "depends_on": null,
+    "description": "0.8% over the PO line. A strict zero-tolerance rule would stop a good invoice for a rounding-sized difference.",
+    "expected_extraction": {
+      "document_type": "Invoice",
+      "vendor_id": "V004",
+      "invoice_number": "BD-101",
+      "invoice_date": "2026-11-24",
+      "currency": "INR",
+      "po_reference": "PO-155",
+      "line_count": 1,
+      "subtotal": "100800.00",
+      "derived_pretax": null,
+      "tax": "18144.00",
+      "gross": "118944.00",
+      "prepaid": null,
+      "amount_due": null,
+      "printed_bank_account": "917020045511233",
+      "buyer_name": "Hexa Retail Pvt Ltd"
+    },
+    "expected_decision": {
+      "outcome": "cleared",
+      "reason_codes": [],
+      "flags": [
+        "WITHIN_PO_TOLERANCE"
+      ],
+      "consumed_pretax": "100800.00",
+      "next_action": "Clear; the 800.00 over the PO line is inside the 1% tolerance and is noted.",
+      "candidates": []
+    },
+    "sha256": "2ee9452fde6cb64680f8a5671a88700c4ff2bec93112dea21ea6fe71932eef90"
+  },
+  {
+    "file": "S28_small_overage_within_tolerance__scan.pdf",
+    "scenario": "S28_small_overage_within_tolerance",
+    "variant": "scan",
+    "layout": "L2",
+    "split": "dev",
+    "group": null,
+    "sequence": null,
+    "depends_on": null,
+    "description": "0.8% over the PO line. A strict zero-tolerance rule would stop a good invoice for a rounding-sized difference.",
+    "expected_extraction": {
+      "document_type": "Invoice",
+      "vendor_id": "V004",
+      "invoice_number": "BD-101",
+      "invoice_date": "2026-11-24",
+      "currency": "INR",
+      "po_reference": "PO-155",
+      "line_count": 1,
+      "subtotal": "100800.00",
+      "derived_pretax": null,
+      "tax": "18144.00",
+      "gross": "118944.00",
+      "prepaid": null,
+      "amount_due": null,
+      "printed_bank_account": "917020045511233",
+      "buyer_name": "Hexa Retail Pvt Ltd"
+    },
+    "expected_decision": {
+      "outcome": "cleared",
+      "reason_codes": [],
+      "flags": [
+        "WITHIN_PO_TOLERANCE"
+      ],
+      "consumed_pretax": "100800.00",
+      "next_action": "Clear; the 800.00 over the PO line is inside the 1% tolerance and is noted.",
+      "candidates": []
+    },
+    "sha256": "f91a3b83800ed29501bf020e93c3f8aed75c231a50f08434e5f9214a6079d94b"
+  },
+  {
+    "file": "S29_overage_beyond_tolerance__digital.pdf",
+    "scenario": "S29_overage_beyond_tolerance",
+    "variant": "digital",
+    "layout": "L2",
+    "split": "dev",
+    "group": null,
+    "sequence": null,
+    "depends_on": null,
+    "description": "3% over the PO line: beyond the 1% tolerance, so it is held.",
+    "expected_extraction": {
+      "document_type": "Invoice",
+      "vendor_id": "V004",
+      "invoice_number": "BD-102",
+      "invoice_date": "2026-11-24",
+      "currency": "INR",
+      "po_reference": "PO-156",
+      "line_count": 1,
+      "subtotal": "103000.00",
+      "derived_pretax": null,
+      "tax": "18540.00",
+      "gross": "121540.00",
+      "prepaid": null,
+      "amount_due": null,
+      "printed_bank_account": "917020045511233",
+      "buyer_name": "Hexa Retail Pvt Ltd"
+    },
+    "expected_decision": {
+      "outcome": "review",
+      "reason_codes": [
+        "PO_BALANCE_EXCEEDED"
+      ],
+      "flags": [],
+      "consumed_pretax": "0.00",
+      "next_action": "Ask the PO-156 owner whether an extra 3,000.00 was authorised.",
+      "candidates": []
+    },
+    "sha256": "9418d40b750dad4c1785a3392a3f17d0156587e9c2128a35012e99da264adba0"
+  },
+  {
+    "file": "S30_overage_beyond_rupee_cap__digital.pdf",
+    "scenario": "S30_overage_beyond_rupee_cap",
+    "variant": "digital",
+    "layout": "L2",
+    "split": "dev",
+    "group": null,
+    "sequence": null,
+    "depends_on": null,
+    "description": "1.5% over a large PO line. A percentage alone would allow 30,000; the rupee cap (5,000) stops it.",
+    "expected_extraction": {
+      "document_type": "Invoice",
+      "vendor_id": "V001",
+      "invoice_number": "NCC/2026/0310",
+      "invoice_date": "2026-11-25",
+      "currency": "INR",
+      "po_reference": "PO-157",
+      "line_count": 1,
+      "subtotal": "2030000.00",
+      "derived_pretax": null,
+      "tax": "365400.00",
+      "gross": "2395400.00",
+      "prepaid": null,
+      "amount_due": null,
+      "printed_bank_account": "50200012345021",
+      "buyer_name": "Hexa Retail Pvt Ltd"
+    },
+    "expected_decision": {
+      "outcome": "review",
+      "reason_codes": [
+        "PO_BALANCE_EXCEEDED"
+      ],
+      "flags": [],
+      "consumed_pretax": "0.00",
+      "next_action": "Ask the PO-157 owner whether an extra 30,000.00 was authorised.",
+      "candidates": []
+    },
+    "sha256": "713d9d561d54ced7e6f3ec1f54698ab1662db753ddeda61ec6f3da9309419aa7"
   },
   {
     "file": "S05b_missing_po_again__digital.pdf",
@@ -2793,7 +3103,7 @@
         "PO-105"
       ]
     },
-    "sha256": "6b507035aa4865fdf4bfafec8919e38ab2376fc21eb6734b4bb18aa165e5a623"
+    "sha256": "736d078903fc7d66ab3658ca29b34059ee5ed7b35f614cdff74d5c4efa3a6085"
   },
   {
     "file": "S03b_exact_resubmission__digital.pdf",
@@ -2832,7 +3142,7 @@
       "next_action": "Link to earlier record; consume 0.00.",
       "candidates": []
     },
-    "sha256": "f9ab5099a5f00ed0b1b722950894afdb5f49bd808bdf6f78f178989564b2f07a"
+    "sha256": "145ebafab221b97bf8d1898692f14680fa30e9f3ed186070fe427866c2a75bc4"
   },
   {
     "file": "U01_encrypted_pdf__digital.pdf",
@@ -2855,7 +3165,7 @@
       "next_action": "Ask the sender for an unlocked copy.",
       "candidates": []
     },
-    "sha256": "abed8d0daf5bfbe3e9b1c60b2023c53d07786c2e93f60510cba0a4cd5977de67"
+    "sha256": "2c0b66f2f28144a114b78af34c37241a1469e8f7ac6abf06c6740edaf382e940"
   },
   {
     "file": "U02_truncated_pdf__digital.pdf",
@@ -2878,7 +3188,7 @@
       "next_action": "Ask the sender to resend; the totals page may be missing.",
       "candidates": []
     },
-    "sha256": "3646092bfd9f1eb3f9d72010146524055f89befd72a8c5935df2f5e6fc416e97"
+    "sha256": "132df4c33eacdceb3dbadfb709e8fdc88ee44f4909c7f017fee4f66a29f4b526"
   },
   {
     "file": "U03_not_a_pdf__digital.pdf",
@@ -2924,7 +3234,7 @@
       "next_action": "Ask the sender to upload each invoice separately.",
       "candidates": []
     },
-    "sha256": "f875892c06b932bb3a81969392dc1443961f6a1f00bc1cc1a238492714d33c27"
+    "sha256": "8bed7cf5ff74c720658bd8cb68d9eafd7a2d7206b5b67fff70f992f1bff85cdd"
   },
   {
     "file": "S01_format_blank.jpg",
@@ -2984,7 +3294,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "862bb6d9dfdffe2116d365147ee2cfa831ffa7f0b04cb536c3f0dcbba3218d4c"
+    "sha256": "45ebda3bd12caa3768cdc7faab34df4c2a9a8d4c57140fb822f7189983171d50"
   },
   {
     "file": "S01_format_csv.csv",
@@ -3021,7 +3331,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "ea65dfa142114464042f73c40a9885cbdc68db30c109c1be38dfd8f1244d86fc"
+    "sha256": "e98c468d551720ea5fab11b74f31ab2342467d2051338fa262affcc69dc9e66f"
   },
   {
     "file": "S01_format_email_body_only.eml",
@@ -3058,7 +3368,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "2c43ddc2881e36f3803204b82fb8ddc98c9e25d2d87380ca0006d3dd1d26c958"
+    "sha256": "392c05fdbc67e8cc86f153a382f21c494d378cccefafea496e80dfeaf61be197"
   },
   {
     "file": "S01_format_email_with_attachment.eml",
@@ -3095,7 +3405,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "0de04a070368afe92cb69b0d2b9a2ffc72e953ab35663a9b7616a0afc40a637a"
+    "sha256": "4062804c3b998be107698a70d53ce6ea863c188b348f124708bd4845246965d6"
   },
   {
     "file": "S01_format_excel.xlsx",
@@ -3132,7 +3442,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "e7035afd0e98761703330edf3ef3d0dbeab1a13a8f62a9090d8b4ab143188d90"
+    "sha256": "0d219e182581b5d41b525f55948cfd19d51349256c866105dbea388854d93180"
   },
   {
     "file": "S01_format_gif.gif",
@@ -3169,7 +3479,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "73960e20531ff19644df97d9afb7fb622fe58a25037f6714f4fd45efdeb35f79"
+    "sha256": "03dd866dce2dc2f3789855dde4b14eb28811009d6bfa5b36d665b0ac8fe610cf"
   },
   {
     "file": "S01_format_heic.heic",
@@ -3206,7 +3516,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "786d35732f08970a3979a29b50e3dbec1800d5bb2e58d9e9c3bf8ced2802d965"
+    "sha256": "26abfb479020e170c2b30cbd91816cfdbd6a7e81ae23b725a4bf0a9ee3d56337"
   },
   {
     "file": "S01_format_html.html",
@@ -3243,7 +3553,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "eb3055831b2ab8397401c927b4ea33177e4490e7970051b8dcf1120f01c55dd7"
+    "sha256": "6a425a0f6fc4ef0422863967c87764c2c98ab851e5aee9c31d09f71cc8d8cdd6"
   },
   {
     "file": "S01_format_jpg.jpg",
@@ -3280,7 +3590,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "a21d483730659e124e050d0747d39225582b597807ff7d7e7aa564bc668a041a"
+    "sha256": "887ce5406d9222f0546abde354d36a3fcf08669cdfdd01c6ce64e09278bf083f"
   },
   {
     "file": "S01_format_png.png",
@@ -3317,7 +3627,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "ae95ba181d7066219e1e9d45830806e4b2ec48ab805094b54731f4b8f7033b6b"
+    "sha256": "5298cca94b773bcfadbce3473271f8fa1e74bda3e749d56870d22a0bd341f9b8"
   },
   {
     "file": "S01_format_sideways.jpg",
@@ -3354,7 +3664,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "1005f20548c6640f0356b7f0e529121081eefd167a51abd7d394f71952928d53"
+    "sha256": "6b43794f394e70bc02cb18db07b9148d4d68fcf6a77a6bb0747ab4b5bc56ed74"
   },
   {
     "file": "S01_format_text.txt",
@@ -3391,7 +3701,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "9baaec05aa5ed80ecaa8815f26cc7bc795be7a96891b82b3d7cf85c515c57aea"
+    "sha256": "f9457c2606e2c8e0e25485ac12bb82f72203c96a891489e96b93f570b1c8d91d"
   },
   {
     "file": "S01_format_tiff.tiff",
@@ -3428,7 +3738,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "95c1521749b623be73fe2127d503c5e859892955413a5c139e3cc6af86a73421"
+    "sha256": "233d78cb54fbbd6bf31dbe81a0f1110abc1f685ca3fdb55bf1e2ec7849de0c85"
   },
   {
     "file": "S01_format_upside_down.jpg",
@@ -3465,7 +3775,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "b82bd25cd787a4a8fe77e7da42b1b7b60ae64868ca015d235706023bf955e4ac"
+    "sha256": "ba16075643dce0cd7c27f6d391070a2daf7725f4533e9deecdfa9466cb4d7fab"
   },
   {
     "file": "S01_format_webp.webp",
@@ -3502,7 +3812,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "1e2d7824d778c6c72d5c39594a7f1cc6ea04089fed63cc3c56b7d67eeec6b70e"
+    "sha256": "9be882c501f8ec6dd70f1b8e3535664eb72a9f97a9249907d59bf7a919b0d268"
   },
   {
     "file": "S01_format_word.docx",
@@ -3539,7 +3849,7 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "a797ef08b6b01562fbfda2d177aa09cc993f3f6ab67b5906f3fc00820041ca72"
+    "sha256": "141dea558265bc60055e24293b0b2c695f0e71637a559e7c1336d7a01a5d1692"
   },
   {
     "file": "S01_format_zip.zip",
@@ -3576,6 +3886,6 @@
       "next_action": "Reserve 60,000.00 pre-tax against PO-104.",
       "candidates": []
     },
-    "sha256": "645e5c3f6b9827ec41ef63b9929a6070958fc523ed1518f846797a09371fdf4d"
+    "sha256": "6969594fa17b14af6c60bbfab6654700fd9648ff2f7b9be579d00ab20fad443f"
   }
 ]

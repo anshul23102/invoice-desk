@@ -454,6 +454,26 @@ def _num(d, st, cur):
     return eu(d) if g == "eu" else indian0(d) if g == "indian0" else indian(d) if (g == "indian" and cur == "INR") else western(d)
 
 
+def tax_split(s, calc, v, st):
+    """The tax lines an invoice prints: [(label, amount, type)]. Layouts with tax='auto' split CGST+SGST inside a state and charge IGST across
+    states (judged against the invoice's own buyer); the others print one 'GST @18%' line (type OTHER). `tax_force` makes a scenario get it wrong."""
+    if s.get("tax_inclusive") or calc["rate"] <= 0:
+        return []
+    buyer = s.get("buyer_override") or BUYER
+    p = f"{calc['rate'] * 100:.0f}"
+    if st["tax"] != "auto":
+        return [(st["lab"]["tax_single"].format(p=p), calc["tax"], "OTHER")]
+    force = s.get("tax_force")
+    same = bool(v.get("gstin")) and v["gstin"][:2] == buyer["gstin"][:2]
+    if force == "UNEQUAL":
+        c = q2(calc["taxable"] * D("0.10"))
+        return [("CGST @10%", c, "CGST"), ("SGST @8%", calc["tax"] - c, "SGST")]
+    if force == "IGST" or (same is False and force != "CGST_SGST"):
+        return [(f"IGST @{p}%", calc["tax"], "IGST")]
+    half = q2(calc["tax"] / 2)
+    return [(f"CGST @{calc['rate'] * 50:.0f}%", half, "CGST"), (f"SGST @{calc['rate'] * 50:.0f}%", calc["tax"] - half, "SGST")]
+
+
 def _totals(r, s, st, calc, v, y, f, fb, sz, cur):
     lab = st["lab"]
     xl, xr = W - 270, W - 44
@@ -466,16 +486,8 @@ def _totals(r, s, st, calc, v, y, f, fb, sz, cur):
             if kind in ("discount", "charge"):
                 rows.append((label, amt, False))
         if calc["rate"] > 0:
-            same_state = v.get("gstin", "")[:2] == BUYER["gstin"][:2] and v.get("gstin")
-            p = f"{calc['rate'] * 100:.0f}"
-            if st["tax"] == "auto" and same_state:
-                half = q2(calc["tax"] / 2)
-                rows.append((f"CGST @{calc['rate'] * 50:.0f}%", half, False))
-                rows.append((f"SGST @{calc['rate'] * 50:.0f}%", calc["tax"] - half, False))
-            elif st["tax"] == "auto":
-                rows.append((f"IGST @{p}%", calc["tax"], False))
-            else:
-                rows.append((lab["tax_single"].format(p=p), calc["tax"], False))
+            for label, amt, _t in tax_split(s, calc, v, st):
+                rows.append((label, amt, False))
         for label, amt, kind in calc["adjustments"]:
             if kind == "roundoff":
                 rows.append((label, amt, False))

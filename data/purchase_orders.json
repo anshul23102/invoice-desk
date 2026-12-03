@@ -560,6 +560,108 @@
     ]
   },
   {
+    "po_number": "PO-152",
+    "vendor_id": "V007",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Platform support services",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-153",
+    "vendor_id": "V001",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Managed security monitoring",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-154",
+    "vendor_id": "V009",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Catering - Q2 event",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "40000",
+        "authorized_pretax": "40000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-155",
+    "vendor_id": "V004",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Brand collateral design",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-156",
+    "vendor_id": "V004",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Event collateral design",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "100000",
+        "authorized_pretax": "100000.00"
+      }
+    ]
+  },
+  {
+    "po_number": "PO-157",
+    "vendor_id": "V001",
+    "currency": "INR",
+    "status": "open",
+    "issued": "2026-10-05",
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Data platform build",
+        "uom": "lot",
+        "qty": "1",
+        "unit_price": "2000000",
+        "authorized_pretax": "2000000.00"
+      }
+    ]
+  },
+  {
     "po_number": "PO-130",
     "vendor_id": "V003",
     "currency": "INR",

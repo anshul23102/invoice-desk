@@ -3,24 +3,24 @@ To: ap@hexa.example
 Subject: Invoice NCC/2026/0118
 MIME-Version: 1.0
 Content-Type: multipart/alternative;
- boundary="===============5614568047111143119=="
+ boundary="===============1402635516840565507=="
 
---===============5614568047111143119==
+--===============1402635516840565507==
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
 Invoice below
 
---===============5614568047111143119==
+--===============1402635516840565507==
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
 
 <html><body><p>Nimbus Cloud Consulting Pvt Ltd</p><p>3rd Floor, Magarpatta Ci=
-ty, Pune 411013</p><p>GSTIN: 27AABCN1234F1Z5</p><p>TAX INVOICE</p><p>Invoice =
+ty, Pune 411013</p><p>GSTIN: 27AABCN1234F1ZW</p><p>TAX INVOICE</p><p>Invoice =
 No.: NCC/2026/0118</p><p>Invoice Date: 03/11/2026</p><p>PO No.: PO-104</p><p>=
 </p><p>Bill To</p><p>Hexa Retail Pvt Ltd</p><p>Plot 14, Whitefield Main Road,=
- Bengaluru 560066</p><p>GSTIN: 29AAJCH4821K1Z7</p><p></p><table border=3D1><t=
+ Bengaluru 560066</p><p>GSTIN: 29AAJCH4821K1Z8</p><p></p><table border=3D1><t=
 r><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr><tr><td>Cl=
 oud migration consulting - Phase 1</td><td>1</td><td>60,000.00</td><td>60,000=
 .00</td></tr><tr><td>Sub Total</td><td></td><td></td><td>60,000.00</td></tr><=
@@ -28,4 +28,4 @@ tr><td>IGST @18%</td><td></td><td></td><td>10,800.00</td></tr><tr><td>Total</=
 td><td></td><td></td><td>70,800.00</td></tr></table><p>Bank: HDFC Bank A/c No=
 .: 50200012345021 IFSC: HDFC0001234</p></body></html>
 
---===============5614568047111143119==--
+--===============1402635516840565507==--

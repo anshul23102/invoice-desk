@@ -185,7 +185,7 @@ def set_assumptions(req: AssumeReq, x_admin_token: str | None = Header(default=N
 
 
 RISK_CODES = {"DUPLICATE_FILE_HASH", "DUPLICATE_OF_EXISTING", "POSSIBLE_REVISION", "PO_BALANCE_EXCEEDED", "BANK_DETAILS_CHANGED", "VENDOR_NOT_APPROVED",
-              "VENDOR_BLOCKED", "PO_VENDOR_MISMATCH", "UNIT_PRICE_MISMATCH", "CURRENCY_MISMATCH", "BUYER_MISMATCH", "ARITHMETIC_MISMATCH"}
+              "VENDOR_BLOCKED", "PO_VENDOR_MISMATCH", "UNIT_PRICE_MISMATCH", "CURRENCY_MISMATCH", "BUYER_MISMATCH", "ARITHMETIC_MISMATCH", "TAX_TYPE_MISMATCH"}
 
 
 @app.get("/api/impact")
@@ -606,6 +606,8 @@ class PolicyReq(BaseModel):
     overspend_tolerance: str
     price_tolerance: str
     price_tolerance_pct: str = "0.5"
+    overspend_tolerance_pct: str = "1.0"
+    overspend_tolerance_cap: str = "5000.00"
 
 
 @app.post("/api/policy")

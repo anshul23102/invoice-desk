@@ -94,6 +94,7 @@ NEXT = {
     "MULTIPLE_DOCUMENTS": "Ask the sender to upload each invoice as its own file.",
     "MISSING_REQUIRED_FIELD": "Ask the vendor for the missing field(s): {missing}. Nothing is reserved.",
     "ARITHMETIC_MISMATCH": "Ask the vendor to confirm the amounts: {detail}",
+    "TAX_TYPE_MISMATCH": "Ask the vendor to re-issue the invoice with the right GST: {detail}. As printed, the buyer cannot claim the input tax credit.",
     "BUYER_MISMATCH": "Ask the vendor to re-issue the invoice to {buyer}.",
     "VENDOR_NOT_APPROVED": "Vendor is not in the approved master. Procurement to investigate before anything else.",
     "VENDOR_BLOCKED": "Vendor is blocked in the master. Do not pay; route to procurement.",
@@ -130,14 +131,16 @@ def evaluate(ex, ref, sha=None, overrides=None):
         _doc(ex, r)
         _required(ex, r)
         pretax = _arith(ex, r, tol)
+        _tax_type(ex, ref, r, pol, tol)
         _early_payment(ex, r)
         _buyer(ex, r, pol)
         vendor = _vendor(ex, ref, r, ov)
+        _tax_ids(ex, r, vendor, pol)
         _bank(ex, r, vendor, bool(ov.get("bank_verified")), ref)
         _duplicate(ex, ref, r, vendor, pretax, tol, sha, ov)
         po, alloc = _po(ex, ref, r, vendor, pretax, tol, ov)
         _price(ex, r, po, alloc, price_tol, price_pct)
-        _balance(ref, r, po, alloc, over_tol, ov)
+        _balance(ref, r, po, alloc, over_tol, ov, D(pol.get("overspend_tolerance_pct", "0")), D(pol.get("overspend_tolerance_cap", "0")))
     except Stop:
         pass
     return _finish(ex, r, pretax)
@@ -232,6 +235,37 @@ def _arith(ex, r, tol):
     return pretax
 
 
+def _tax_type(ex, ref, r, pol, tol):
+    """Same state as the buyer -> the invoice must charge CGST and SGST in equal halves; another state -> IGST only. A wrong tax type means the
+    buyer cannot claim the input tax credit. Needs the tax lines to be separately labelled and the supplier's registration state; otherwise skipped."""
+    parts = ex.get("tax_parts") or []
+    if not parts or not {p.get("type") for p in parts} <= {"CGST", "SGST", "IGST"}:
+        return
+    res = _resolve_vendor(ref.vendors(), ex.get("vendor_name") or "", ex.get("vendor_gstin"), "ocr" in (ex.get("source_pages") or []))
+    g = (res.get("vendor") or {}).get("gstin") if res["status"] == "resolved" else None
+    if not g or gstin_problems(g):
+        return
+    bg = ex.get("buyer_gstin") or ""
+    buyer_state = bg[:2] if (bg[2:12] == pol["buyer_gstin"][2:12] and not gstin_problems(bg)) else pol["buyer_gstin"][:2]
+    intra = g[:2] == buyer_state
+    types = {p["type"] for p in parts}
+    where = "within the same state" if intra else f"from state {g[:2]} to state {buyer_state}"
+    problem = None
+    if intra and types != {"CGST", "SGST"}:
+        problem = f"a supply {where} must charge CGST and SGST, but the invoice charges {' and '.join(sorted(types))}"
+    elif not intra and types != {"IGST"}:
+        problem = f"a supply {where} must charge IGST, but the invoice charges {' and '.join(sorted(types))}"
+    elif intra:
+        c, sg = (sum((dec(p["amount"]) or D(0) for p in parts if p["type"] == t), D(0)) for t in ("CGST", "SGST"))
+        printed_tax = dec(ex.get("tax"))
+        if printed_tax is not None and abs(c + sg - printed_tax) <= tol and abs(c - sg) > tol:        # only when the parts are the reconciled tax
+            problem = f"CGST ({money(c)}) and SGST ({money(sg)}) must be equal halves"
+    if problem:
+        r.facts["detail"] = problem
+        r.fail("TAX_TYPE_MISMATCH", "arithmetic", problem[0].upper() + problem[1:] + ".")
+    r.ok("tax type", f"Tax charged as {' + '.join(sorted(types))}, which is right for a supply {where}.")
+
+
 def _buyer(ex, r, pol):
     name, gst = ex.get("buyer_name"), ex.get("buyer_gstin")
     if not name and not gst:
@@ -252,6 +286,25 @@ def _buyer(ex, r, pol):
 
 
 _GST_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+GST_STATE_CODES = {f"{i:02d}" for i in list(range(1, 39)) + [97, 99]}      # 01-38 states and UTs, 97 other territory, 99 centre
+
+
+def gstin_problems(g):
+    """What is wrong with a GSTIN, as plain phrases; an empty list means it is well formed with a correct check character.
+    Layout: 2-digit state, 10-character PAN, entity number, 'Z', check character."""
+    g = (g or "").strip().upper()
+    if not re.fullmatch(r"\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]", g):
+        return ["it is not a 15-character GSTIN (2-digit state, 10-character PAN, entity number, Z, check character)"]
+    out = []
+    if g[:2] not in GST_STATE_CODES:
+        out.append(f"{g[:2]} is not a state code")
+    if g[5] not in "ABCFGHJLPT":
+        out.append(f"the PAN inside it has an impossible holder type '{g[5]}'")
+    if gstin_check_digit_fails(g):
+        out.append("its check character does not match, so it is a typo or a misread")
+    return out
 
 
 def gstin_check_digit_fails(g):
@@ -351,6 +404,16 @@ def _vendor(ex, ref, r, ov):
         r.fail("VENDOR_BLOCKED", "vendor", f"{v['name']} is blocked in the vendor master.")
     r.vendor_id = v["vendor_id"]
     return v
+
+
+def _tax_ids(ex, r, vendor, pol):
+    """Notes on the tax IDs of every invoice: the printed ones, and the vendor master's own. They explain; they never hold."""
+    if "GSTIN_OCR_TOLERANCE" not in r.flags and ex.get("vendor_gstin") and gstin_problems(ex["vendor_gstin"]):
+        r.flag("GSTIN_INVALID", "vendor", f"Printed vendor tax ID {ex['vendor_gstin']}: " + "; ".join(gstin_problems(ex["vendor_gstin"])) + ".")
+    if ex.get("buyer_gstin") and ex["buyer_gstin"] != pol["buyer_gstin"] and gstin_problems(ex["buyer_gstin"]):
+        r.flag("GSTIN_INVALID", "buyer", f"Printed buyer tax ID {ex['buyer_gstin']}: " + "; ".join(gstin_problems(ex["buyer_gstin"])) + ".")
+    if vendor.get("gstin") and gstin_problems(vendor["gstin"]):
+        r.flag("VENDOR_MASTER_GSTIN_INVALID", "vendor", f"The tax ID on file for {vendor['name']} ({vendor['gstin']}) is not valid: " + "; ".join(gstin_problems(vendor["gstin"])) + ". Fix the vendor master.")
 
 
 def _po_owner_hint(ex, ref, r):
@@ -563,7 +626,7 @@ def _price(ex, r, po, alloc, tol, pct=D(0)):
     r.ok("unit price", "Unit rates agree with the PO (or the PO line is lump-sum).")
 
 
-def _balance(ref, r, po, alloc, over_tol, ov):
+def _balance(ref, r, po, alloc, over_tol, ov, tier_pct=D(0), tier_cap=D(0)):
     for a in alloc:
         pl = next(l for l in po["lines"] if l["line_no"] == a["line_no"])
         auth = D(pl["authorized_pretax"])
@@ -571,7 +634,10 @@ def _balance(ref, r, po, alloc, over_tol, ov):
         rem = auth - used
         a.update(authorized=auth, already_cleared=used, remaining=rem)
         over = a["pretax"] - rem
-        if over > over_tol:
+        allowed = max(over_tol, min(auth * tier_pct / 100, tier_cap))       # a small overage is normal: the lesser of a percentage and a rupee cap
+        if over > over_tol and over <= allowed:
+            r.flag("WITHIN_PO_TOLERANCE", "balance", f"{po['po_number']} line {pl['line_no']} goes over by {money(over)} ({over / auth * 100:.2f}% of the line), inside the allowed {tier_pct}% (at most {money(tier_cap)}). Cleared and noted.")
+        elif over > allowed:
             if ov.get("authorize_overage"):
                 r.flag("OVERAGE_AUTHORISED_BY_REVIEWER", "balance", f"Overage of {money(over)} authorised by reviewer.")
                 continue
@@ -580,6 +646,8 @@ def _balance(ref, r, po, alloc, over_tol, ov):
                    f"Pre-tax {money(a['pretax'])} against {po['po_number']} line {pl['line_no']}: authorised {money(auth)}, "
                    f"already cleared {money(used)}, remaining {money(rem)}. Over by {money(over)}.")
     r.ok("balance", "; ".join(f"{po['po_number']} line {a['line_no']}: {money(a['pretax'])} within remaining {money(a['remaining'])}"
+                              if a["pretax"] <= a["remaining"] else
+                              f"{po['po_number']} line {a['line_no']}: {money(a['pretax'])} against remaining {money(a['remaining'])}, {money(a['pretax'] - a['remaining'])} over but inside the tolerance"
                               for a in alloc) + ".")
 
 

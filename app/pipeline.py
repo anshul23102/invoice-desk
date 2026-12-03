@@ -28,6 +28,8 @@ DRAFTS = {
                                "Please resend a corrected copy.\n\nThank you,\nAccounts Payable"),
     "ARITHMETIC_MISMATCH": ("vendor", "Hello,\n\nThe amounts on invoice {no} do not reconcile: {detail}. "
                             "Please confirm the correct figures or send a corrected invoice.\n\nThank you,\nAccounts Payable"),
+    "TAX_TYPE_MISMATCH": ("vendor", "Hello,\n\nThe GST on invoice {no} is not charged the way the place of supply requires. {detail} "
+                          "Please send a corrected invoice; as printed we cannot claim the input tax credit.\n\nThank you,\nAccounts Payable"),
     "BUYER_MISMATCH": ("vendor", "Hello,\n\nInvoice {no} is addressed to a different legal entity. Please re-issue it to {buyer}.\n\nThank you,\nAccounts Payable"),
     "UNIT_PRICE_MISMATCH": ("procurement", "Invoice {no} ({vendor}) bills a different unit rate from the PO: {detail}. Please confirm the agreed rate."),
     "POSSIBLE_REVISION": ("procurement", "Invoice number {no} from {vendor} was already cleared, but this copy shows a different amount ({detail}). "

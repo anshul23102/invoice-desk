@@ -2,10 +2,22 @@
 from datetime import date
 from decimal import Decimal as D
 
+_GST_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+def G(g):
+    """Give a made-up GSTIN a valid check character (the real mod-36 rule), so the whole test set carries well-formed tax IDs."""
+    total = 0
+    for i, ch in enumerate(g[:14]):
+        v = _GST_CHARS.index(ch) * (1 if i % 2 == 0 else 2)
+        total += v // 36 + v % 36
+    return g[:14] + _GST_CHARS[(36 - total % 36) % 36]
+
+
 BUYER = {
     "name": "Hexa Retail Pvt Ltd",
     "address": "Plot 14, Whitefield Main Road, Bengaluru 560066",
-    "gstin": "29AAJCH4821K1Z7",
+    "gstin": G("29AAJCH4821K1Z7"),
 }
 
 # ---------------------------------------------------------------- vendors
@@ -16,36 +28,36 @@ def _v(vid, name, aliases, addr, gstin, bank, acct, ifsc, status="approved", cur
 
 VENDORS = {
     "V001": _v("V001", "Nimbus Cloud Consulting Pvt Ltd", ["Nimbus Cloud", "Nimbus Consulting"],
-               "3rd Floor, Magarpatta City, Pune 411013", "27AABCN1234F1Z5", "HDFC Bank", "50200012345021", "HDFC0001234"),
+               "3rd Floor, Magarpatta City, Pune 411013", G("27AABCN1234F1Z5"), "HDFC Bank", "50200012345021", "HDFC0001234"),
     "V002": _v("V002", "Orchid Staffing Solutions LLP", ["Orchid Staffing"],
-               "Plot 52, Madhapur, Hyderabad 500081", "36AAFFO5521M1Z2", "ICICI Bank", "000405012877", "ICIC0000004"),
+               "Plot 52, Madhapur, Hyderabad 500081", G("36AAFFO5521M1Z2"), "ICICI Bank", "000405012877", "ICIC0000004"),
     "V003": _v("V003", "Kaveri Facility Services Pvt Ltd", ["Kaveri Facility", "KFS"],
-               "12, Guindy Industrial Estate, Chennai 600032", "33AACCK7812P1Z9", "State Bank of India", "33218900452", "SBIN0001121"),
+               "12, Guindy Industrial Estate, Chennai 600032", G("33AACCK7812P1Z9"), "State Bank of India", "33218900452", "SBIN0001121"),
     "V004": _v("V004", "Brightline Design Studio", ["Brightline Studio"],
-               "Unit 7, Lower Parel, Mumbai 400013", "27AAGFB3310R1Z1", "Axis Bank", "917020045511233", "UTIB0000331"),
+               "Unit 7, Lower Parel, Mumbai 400013", G("27AAGFB3310R1Z1"), "Axis Bank", "917020045511233", "UTIB0000331"),
     "V005": _v("V005", "Sahyadri Logistics Pvt Ltd", ["Sahyadri Logistics"],
-               "Gat 220, Chakan MIDC, Pune 410501", "27AAECS9043L1Z6", "Kotak Mahindra Bank", "7711234509", "KKBK0000761"),
+               "Gat 220, Chakan MIDC, Pune 410501", G("27AAECS9043L1Z6"), "Kotak Mahindra Bank", "7711234509", "KKBK0000761"),
     "V006": _v("V006", "Meridian Legal Associates", ["Meridian Legal"],
-               "B-14, Connaught Place, New Delhi 110001", "07AAIFM2284Q1Z3", "HDFC Bank", "50100234455671", "HDFC0000088"),
+               "B-14, Connaught Place, New Delhi 110001", G("07AAIFM2284Q1Z3"), "HDFC Bank", "50100234455671", "HDFC0000088"),
     "V007": _v("V007", "Tarang Software Labs Pvt Ltd", ["Tarang Labs", "Tarang Software"],
-               "88, Indiranagar 100ft Road, Bengaluru 560038", "29AAHCT6602N1Z8", "ICICI Bank", "628105500231", "ICIC0006281"),
+               "88, Indiranagar 100ft Road, Bengaluru 560038", G("29AAHCT6602N1Z8"), "ICICI Bank", "628105500231", "ICIC0006281"),
     "V008": _v("V008", "Atlas Print & Packaging", ["Atlas Print"],
-               "Survey 41, Naroda GIDC, Ahmedabad 382330", "24AABFA1109C1Z4", "Bank of Baroda", "29780200004517", "BARB0NARODA"),
+               "Survey 41, Naroda GIDC, Ahmedabad 382330", G("24AABFA1109C1Z4"), "Bank of Baroda", "29780200004517", "BARB0NARODA"),
     "V009": _v("V009", "GreenLeaf Catering Co.", ["Greenleaf Catering Co"],
-               "27, Residency Road, Bengaluru 560025", "29AAFFG4410D1Z0", "Yes Bank", "004563100012987", "YESB0000045"),
+               "27, Residency Road, Bengaluru 560025", G("29AAFFG4410D1Z0"), "Yes Bank", "004563100012987", "YESB0000045"),
     "V010": _v("V010", "GreenLeaf Caterers Pvt Ltd", ["Greenleaf Caterers"],
-               "5, Vijayanagar, Mysuru 570017", "29AAGCG8830E1Z5", "Canara Bank", "1156101004432", "CNRB0001156"),
+               "5, Vijayanagar, Mysuru 570017", G("29AAGCG8830E1Z5"), "Canara Bank", "1156101004432", "CNRB0001156"),
     "V011": _v("V011", "Zenith Global Software Inc", ["Zenith Global"],
                "701 Brazos St, Austin, TX 78701, USA", "", "Silicon Valley Bank", "3300881245", "SVBKUS6S", currency="USD"),
     "V013": _v("V013", "Alpina Maschinenbau GmbH", ["Alpina Maschinenbau"],
                "Hauptstrasse 12, 70173 Stuttgart, Germany", "", "Deutsche Bank", "DE89370400440532013000", "COBADEFF370", currency="EUR"),
     "V012": _v("V012", "Vertex Marketing Services", ["Vertex Marketing"],
-               "Sector 18, Gurugram 122015", "06AAHFV7741B1Z6", "IDFC First Bank", "10045561203", "IDFB0020101", status="blocked"),
+               "Sector 18, Gurugram 122015", G("06AAHFV7741B1Z6"), "IDFC First Bank", "10045561203", "IDFB0020101", status="blocked"),
 }
 
 # Vendor that is NOT in the master at all.
 UNKNOWN_VENDOR = dict(
-    name="Pinnacle Digital Works", address="Shop 9, Koramangala, Bengaluru 560034", gstin="29AAKFP5532J1Z1",
+    name="Pinnacle Digital Works", address="Shop 9, Koramangala, Bengaluru 560034", gstin=G("29AAKFP5532J1Z1"),
     bank=dict(bank_name="RBL Bank", account_no="409001123377", ifsc="RATN0000102"))
 
 # ---------------------------------------------------------------- purchase orders
@@ -92,6 +104,13 @@ PURCHASE_ORDERS = [
     _po("PO-149", "V001", [("Network services", "lot", 1, 100000)]),
     _po("PO-150", "V005", [("Freight services", "lot", 1, 100000)]),
     _po("PO-151", "V002", [("Contract developers", "lot", 1, 200000)]),
+    # tax-type and PO-tolerance scenarios
+    _po("PO-152", "V007", [("Platform support services", "lot", 1, 100000)]),
+    _po("PO-153", "V001", [("Managed security monitoring", "lot", 1, 100000)]),
+    _po("PO-154", "V009", [("Catering - Q2 event", "lot", 1, 40000)]),
+    _po("PO-155", "V004", [("Brand collateral design", "lot", 1, 100000)]),
+    _po("PO-156", "V004", [("Event collateral design", "lot", 1, 100000)]),
+    _po("PO-157", "V001", [("Data platform build", "lot", 1, 2000000)]),
     # happy-path POs
     _po("PO-130", "V003", [("Housekeeping services", "month", 6, 45000)]),
     _po("PO-131", "V004", [("UI design sprints", "lot", 1, 150000)]),
@@ -118,6 +137,8 @@ LEDGER_SEED = [
 POLICY = {
     "arithmetic_rounding_tolerance": "1.00",
     "overspend_tolerance": "0.00",
+    "overspend_tolerance_pct": "1.0",
+    "overspend_tolerance_cap": "5000.00",
     "tax_rate_default": "0.18",
     "buyer_legal_name": BUYER["name"],
     "buyer_gstin": BUYER["gstin"],
@@ -220,7 +241,7 @@ SCENARIOS = [
       desc="Foreign-currency invoice against an INR PO. No GST."),
     S(id="S22_wrong_buyer", layout="L1", vendor="V006", number="MLA/2026/118", date=date(2026, 11, 11),
       po="PO-123", buyer_override=dict(name="Hexa Retailers Private Limited", address="Brigade Road, Bengaluru 560001",
-                                       gstin="29AAJCH9921L1Z3"),
+                                       gstin=G("29AAJCH9921L1Z3")),
       lines=[("Contract review services - Nov", "998212", d(1), d(40000))], variants=["digital"],
       outcome="review", reasons=["BUYER_MISMATCH"], next="Ask vendor to re-issue to Hexa Retail Pvt Ltd.",
       desc="Billed to a similar-sounding but different legal entity."),
@@ -286,7 +307,7 @@ REAL = [
       lines=[("Support hours - November", "", d(20), d(150)), ("Priority response add-on", "", d(1), d(500))], charges=[("Shipping", d(75))],
       variants=["digital", "scan"], outcome="cleared", consumed="3575.00", next="Clear.", desc="US vendor, USD invoice against a USD PO, shipping line, no GST, 'Nov 20, 2026' dates."),
     S(id="R05_buyer_other_state_gstin", layout="L1", vendor="V001", number="NCC/2026/0203", date=date(2026, 11, 12), po="PO-149",
-      buyer_override=dict(name="Hexa Retail Pvt Ltd", address="Nehru Place, New Delhi 110019", gstin="07AAJCH4821K1Z7"),
+      buyer_override=dict(name="Hexa Retail Pvt Ltd", address="Nehru Place, New Delhi 110019", gstin=G("07AAJCH4821K1Z7")),
       lines=[("Network services - November", "998314", d(1), d(40000))], variants=["digital"], outcome="cleared", flags=["BUYER_OTHER_STATE_REGISTRATION"],
       consumed="40000.00", next="Clear.", desc="Billed to our company's Delhi GST registration (same PAN as the Bengaluru one)."),
     S(id="R06a_vendor_name_long_form", layout="L2", vendor="V001", name_override="NIMBUS CLOUD CONSULTING PRIVATE LIMITED", number="NCC/2026/0204",
@@ -340,6 +361,37 @@ for (hid, lay, ven, num, dt, po, lines, var) in HAPPY:
                        variants=var, outcome="cleared", consumed=f"{total:.2f}",
                        tax_rate=d("0.12") if ven == "V008" else d("0.18"),
                        next="Clear and reserve pre-tax amount.", desc=f"Plain clean invoice in layout {lay}."))
+
+# ---- GST type and PO tolerance (added after the audit) ---------------------------------------------------------------------
+SCENARIOS += [
+    S(id="S24_igst_charged_inside_state", layout="L4", vendor="V007", number="TSL/NOV/0460", date=date(2026, 11, 22), po="PO-152", tax_force="IGST",
+      lines=[("Platform support services - November", "998313", d(1), d(60000))], variants=["digital"], outcome="review", reasons=["TAX_TYPE_MISMATCH"],
+      next="Vendor is in Karnataka and so are we: the invoice must charge CGST and SGST, not IGST.",
+      desc="Same-state supply billed with IGST. The buyer could not claim the tax credit as printed."),
+    S(id="S25_cgst_sgst_charged_across_states", layout="L1", vendor="V001", number="NCC/2026/0301", date=date(2026, 11, 22), po="PO-153", tax_force="CGST_SGST",
+      lines=[("Managed security monitoring - November", "998314", d(1), d(50000))], variants=["digital"], outcome="review", reasons=["TAX_TYPE_MISMATCH"],
+      next="Vendor is in Maharashtra and we are in Karnataka: the invoice must charge IGST, not CGST and SGST.",
+      desc="Inter-state supply billed with CGST and SGST."),
+    S(id="S26_cgst_sgst_unequal", layout="L6", vendor="V009", number="GLC-3420", date=date(2026, 11, 23), po="PO-154", tax_force="UNEQUAL",
+      lines=[("Catering - Q2 event", "996334", d(1), d(30000))], variants=["digital"], outcome="review", reasons=["TAX_TYPE_MISMATCH"],
+      next="CGST and SGST must be equal halves; the invoice prints 10% and 8%.",
+      desc="Right tax type, but CGST and SGST are not equal. Totals still add up, so arithmetic alone would clear it."),
+    S(id="S27_cgst_sgst_correct_inside_state", layout="L1", vendor="V007", number="TSL/NOV/0461", date=date(2026, 11, 23), po="PO-152",
+      lines=[("Platform support services - December", "998313", d(1), d(40000))], variants=["digital"], outcome="cleared", consumed="40000.00",
+      next="Clear.", desc="Same-state supply with CGST and SGST in equal halves: the correct form."),
+    S(id="S28_small_overage_within_tolerance", layout="L2", vendor="V004", number="BD-101", date=date(2026, 11, 24), po="PO-155",
+      lines=[("Brand collateral design - final delivery", "998391", d(1), d(100800))], variants=["digital", "scan"], outcome="cleared",
+      flags=["WITHIN_PO_TOLERANCE"], consumed="100800.00", next="Clear; the 800.00 over the PO line is inside the 1% tolerance and is noted.",
+      desc="0.8% over the PO line. A strict zero-tolerance rule would stop a good invoice for a rounding-sized difference."),
+    S(id="S29_overage_beyond_tolerance", layout="L2", vendor="V004", number="BD-102", date=date(2026, 11, 24), po="PO-156",
+      lines=[("Event collateral design - final delivery", "998391", d(1), d(103000))], variants=["digital"], outcome="review",
+      reasons=["PO_BALANCE_EXCEEDED"], next="Ask the PO-156 owner whether an extra 3,000.00 was authorised.",
+      desc="3% over the PO line: beyond the 1% tolerance, so it is held."),
+    S(id="S30_overage_beyond_rupee_cap", layout="L2", vendor="V001", number="NCC/2026/0310", date=date(2026, 11, 25), po="PO-157",
+      lines=[("Data platform build - final milestone", "998314", d(1), d(2030000))], variants=["digital"], outcome="review",
+      reasons=["PO_BALANCE_EXCEEDED"], next="Ask the PO-157 owner whether an extra 30,000.00 was authorised.",
+      desc="1.5% over a large PO line. A percentage alone would allow 30,000; the rupee cap (5,000) stops it."),
+]
 
 SCENARIOS.append(S(id="S05b_missing_po_again", layout="L3", vendor="V002", number="OSL-2240", date=date(2026, 11, 24), po=None,
       lines=[("Resource augmentation - November 2026 (2 developers)", "998313", d(2), d(75000))], variants=["digital"], outcome="review",

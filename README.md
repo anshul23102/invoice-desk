@@ -17,14 +17,14 @@ AI reads; fixed rules decide. The same facts always get the same decision (the A
 
 1. **Read.** Embedded text where it exists, OCR where it does not (Tesseract; Apple Vision on a Mac), plus a second reader (Gemini) on the page images.
 2. **Cross-check.** Every amount the AI reports must also appear in the page text, and the totals must add up. If the two readers disagree and both are internally consistent, a person decides.
-3. **Ten ordered checks.** Document type, required fields, arithmetic, buyer, vendor, bank details, duplicates, PO match, unit price, PO balance. The PO balance is tracked pre-tax, with reservations, so a vendor splitting one PO across invoices cannot overspend it.
+3. **Ten ordered checks.** Document type, required fields, arithmetic and GST type (CGST+SGST inside a state, IGST across states), buyer, vendor, bank details, duplicates, PO match, unit price, PO balance. The PO balance is tracked pre-tax, with reservations, so a vendor splitting one PO across invoices cannot overspend it.
 4. **Commit.** Clearances are written under a database write lock, so two invoices arriving together cannot both spend the same balance.
 5. **Explain.** A plain-language reason, the next action, a draft message to the vendor or procurement, a printable decision memo and a JSON case file.
 
-Edge cases it handles on purpose: over-budget scans, re-scanned and re-formatted duplicates, revised invoices with the same number, missing PO numbers (it asks, then remembers the answer), unit-rate mismatches, totals that do not add up, changed bank details, scans whose hidden text layer lies, credit and delivery notes, foreign currency, tax-inclusive totals, TDS and advances. It never learns bank-change or overspend approvals.
+Edge cases it handles on purpose: over-budget scans, re-scanned and re-formatted duplicates, revised invoices with the same number, missing PO numbers (it asks, then remembers the answer), unit-rate mismatches, totals that do not add up, changed bank details, scans whose hidden text layer lies, credit and delivery notes, foreign currency, tax-inclusive totals, TDS and advances, the wrong GST type for the place of supply, and a small overrun of a PO line (inside a 1% / ₹5,000 tolerance it clears with a note; beyond it, it is held). It never learns bank-change or overspend approvals.
 
 ## Measured results
-96 test invoices across 67 situations, run end to end with the hosted configuration (Tesseract plus Gemini): **93 decided exactly right, none wrongly cleared, 1 unnecessary hold.** The 3 misses are safe holds on degraded or multi-page scans. Reproduce with `tests/eval_run.py`. These numbers were measured on a laptop; the free host has a fraction of a CPU and is slower, not different in what it decides.
+104 test invoices across 74 situations, run end to end with the hosted configuration (Tesseract plus Gemini): **99 decided exactly right, none wrongly cleared, 2 unnecessary holds.** The 5 misses are safe holds on blurry or degraded scans, where the AI reading can vary from run to run; all 55 clean digital PDFs are correct. Reproduce with `tests/eval_run.py`. These numbers were measured on a laptop; the free host has a fraction of a CPU and is slower, not different in what it decides.
 
 ## Run it locally
 ```
@@ -34,8 +34,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 Set `GEMINI_API_KEY` in `.env` to enable the second reader (free tier is limited to about 5 requests a minute; without a key the rule reader runs alone and holds anything it is unsure about). Install `tesseract-ocr` for scans.
 
 ```
-python -m pytest -q                # 81 tests: every scenario against ground truth, concurrency, idempotency
-python tests/eval_run.py           # all 96 files through the real pipeline
+python -m pytest -q                # 106 tests: every scenario against ground truth, concurrency, idempotency
+python tests/eval_run.py           # all 104 files through the real pipeline
 ```
 
 ## Connect it to other systems
@@ -44,7 +44,7 @@ REST (`POST /api/v1/invoices`), a signed webhook, CSV and case-file exports, and
 ## Layout
 - `app/` the pipeline, rules, API and the single-page UI (`app/static/`)
 - `data/` vendor master, purchase orders, starting ledger, benchmark result
-- `invoices/` the 96 synthetic test files; `TEST_DATA.md` describes them
+- `invoices/` the 104 synthetic test files; `TEST_DATA.md` describes them
 - `tests/` policy, learning, duplicate and memo tests plus the end-to-end evaluation
 - `generator/` builds the test invoices and ground truth
 

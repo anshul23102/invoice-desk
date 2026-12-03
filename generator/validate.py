@@ -59,6 +59,9 @@ for e in gt:
             ok = fmt(ex[key], e["layout"], cur) in t
             if not ok and key == "tax":  # same-state vendors print CGST + SGST halves instead of one tax line
                 ok = fmt(D(ex[key]) / 2, e["layout"], cur) in t
+                if not ok and sc_by_id.get(e["scenario"], {}).get("tax_force") == "UNEQUAL":       # CGST 10% and SGST 8% printed as two different lines
+                    c = (D(ex["subtotal"]) * D("0.10")).quantize(D("0.01"))
+                    ok = fmt(c, e["layout"], cur) in t and fmt(D(ex[key]) - c, e["layout"], cur) in t
             check(ok, f"{e['file']}: {key} {ex[key]} not found in text")
     # arithmetic consistency unless the scenario is a deliberate mismatch
     sc_ = sc_by_id.get(e["scenario"], {})
@@ -82,6 +85,12 @@ check(bal("PO-121") == D("40000"), "PO-121 balance must be 40,000 (two 30,000 in
 check(bal("PO-114") == D("15000") and D("13000") <= bal("PO-114") < D("18000"), "PO-114: 13,000 fits, 18,000 does not")
 check(D(pos["PO-107"]["lines"][0]["unit_price"]) == D("4000"), "PO-107 unit rate")
 check(bal("PO-110") == D("30000") and bal("PO-108") == D("70000"), "seeded balances")
+
+# PO tolerance scenarios: 1% of the line, never more than 5,000
+tier = lambda po: min(D(pos[po]["lines"][0]["authorized_pretax"]) * D("0.01"), D("5000"))
+check(0 < D("100800") - D("100000") <= tier("PO-155"), "S28: 800 over must be inside the tolerance")
+check(D("103000") - D("100000") > tier("PO-156"), "S29: 3,000 over must be outside the tolerance")
+check(D("2030000") - D("2000000") > tier("PO-157") and D("2030000") - D("2000000") < D("2000000") * D("0.015") + 1, "S30: over the rupee cap although only 1.5%")
 
 # split integrity: every layout is wholly in dev or test
 seen = {}

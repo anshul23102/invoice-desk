@@ -2,7 +2,7 @@
 from decimal import Decimal as D
 
 import specs
-from render import compute, vendor_view
+from render import STYLES, compute, tax_split, vendor_view
 
 s2 = lambda x: None if x is None else f"{x:.2f}"
 
@@ -30,6 +30,7 @@ def extraction_from_spec(sc):
         reader_flags=[f for f in sc.get('flags', []) if f == 'TEXT_LAYER_CONFLICT'],
         bank_change_notice=any("bank account has changed" in n for n in sc.get("notes", [])),
     )
+    ex["tax_parts"] = [dict(type=t, amount=s2(a)) for (_l, a, t) in tax_split(sc, calc, v, STYLES[sc["layout"]])]
     if sc["doc_type"] == "Delivery Note":
-        ex.update(subtotal=None, tax=None, gross=None, lines=[])
+        ex.update(subtotal=None, tax=None, gross=None, lines=[], tax_parts=[])
     return ex

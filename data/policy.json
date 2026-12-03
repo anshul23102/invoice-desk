@@ -1,9 +1,11 @@
 {
   "arithmetic_rounding_tolerance": "1.00",
   "overspend_tolerance": "0.00",
+  "overspend_tolerance_pct": "1.0",
+  "overspend_tolerance_cap": "5000.00",
   "tax_rate_default": "0.18",
   "buyer_legal_name": "Hexa Retail Pvt Ltd",
-  "buyer_gstin": "29AAJCH4821K1Z7",
+  "buyer_gstin": "29AAJCH4821K1Z8",
   "required_fields": [
     "vendor",
     "invoice_number",

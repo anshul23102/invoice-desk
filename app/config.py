@@ -26,11 +26,13 @@ PIPELINE_VERSION = "ps1-0.1"
 
 DEFAULT_POLICY = {
     "arithmetic_tolerance": "1.00",   # INR rounding allowed when reconciling printed amounts
-    "overspend_tolerance": "0.00",    # authorised overspend against a PO line
+    "overspend_tolerance": "0.00",    # authorised overspend against a PO line, in rupees
+    "overspend_tolerance_pct": "1.0",   # ...or this % of the PO line, whichever is larger, but never more than the cap below
+    "overspend_tolerance_cap": "5000.00",
     "price_tolerance": "0.00",        # allowed absolute difference between invoice unit rate and PO unit rate
     "price_tolerance_pct": "0.5",     # ...or this many percent of the PO rate, whichever is larger (rate rounding)
     "buyer_name": "Hexa Retail Pvt Ltd",
-    "buyer_gstin": "29AAJCH4821K1Z7",
+    "buyer_gstin": "29AAJCH4821K1Z8",
 }
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
