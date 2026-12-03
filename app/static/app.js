@@ -487,7 +487,7 @@ async function pageAbout() {
       <li>All data is synthetic: vendors, purchase orders, bank details and starting balances. In production these would come from the ERP.</li>
       <li>We are one buyer, Hexa Retail Pvt Ltd. An invoice billed to another state registration of the same company (same PAN) is accepted.</li>
       <li>A purchase order tracks the <b>pre-tax</b> value. Freight and packing use up PO budget, a discount gives budget back, and tax and round-off never count.</li>
-      <li>Overspend tolerance is zero. Arithmetic rounding up to ₹1 and unit-rate differences up to 0.5% are tolerated. All editable in Rules.</li>
+      <li>A small PO overrun, up to 1% of the line and never more than ₹5,000, clears with a note; anything bigger is held. Arithmetic rounding up to ₹1 and unit-rate differences up to 0.5% are tolerated. All editable in Rules.</li>
       <li>The tool proposes and reserves. It never releases a payment: people approve every exception.</li>
       <li>Money uses exact decimals. Other currencies are never converted silently; they are held for finance.</li>
       <li>A vendor is identified by tax ID first, then by name. Blocked vendors are never cleared, and ambiguous names are held.</li>
