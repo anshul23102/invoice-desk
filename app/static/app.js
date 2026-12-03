@@ -20,7 +20,7 @@ const REASON = {
 const reason = c => REASON[c] || c;
 // Notes worth a human's attention. Routine bookkeeping flags (e.g. both readers agreed) stay out of the way.
 const NOTE = {
-  OCR_AMOUNT_REPAIRED: "OCR slip repaired", INVOICE_NUMBER_OCR_REPAIRED: "Invoice number repaired from the page image", PO_REFERENCE_FROM_SECOND_READER: "PO reference taken from the second reader", EARLY_PAYMENT_DISCOUNT: "Early-payment discount available", TEXT_LAYER_CONFLICT: "Text layer overruled by the page", LLM_PRIMARY: "Gemini read it", LLM_DISCARDED: "Gemini reading rejected",
+  OCR_AMOUNT_REPAIRED: "OCR slip repaired", INVOICE_NUMBER_OCR_REPAIRED: "Invoice number repaired from the page image", PO_REFERENCE_FROM_SECOND_READER: "PO reference taken from the second reader", EARLY_PAYMENT_DISCOUNT: "Early-payment discount available", INVOICE_BEFORE_PO: "Invoice dated before its PO", NEAR_DUPLICATE_NUMBER: "Number is one typo from a cleared invoice", BANK_ACCOUNT_BELONGS_TO_OTHER_VENDOR: "Account belongs to another vendor", TEXT_LAYER_CONFLICT: "Text layer overruled by the page", LLM_PRIMARY: "Gemini read it", LLM_DISCARDED: "Gemini reading rejected",
   SUBTOTAL_DERIVED: "Subtotal derived", SUBTOTAL_DERIVED_FROM_INCLUSIVE_TOTAL: "Pre-tax derived from GST-inclusive total", CURRENCY_INFERRED: "Currency assumed",
   CURRENCY_INFERRED_FROM_TAX_ID: "Currency assumed", VENDOR_FUZZY_NAME: "Vendor name near-match", VENDOR_RESOLVED_BY_GSTIN: "Vendor matched by tax ID",
   PO_REFERENCE_NORMALISED: "PO reference reformatted", PO_LINE_MATCHED_BY_WORDING: "PO line matched by wording", BUYER_OTHER_STATE_REGISTRATION: "Other-state GST registration",
@@ -479,7 +479,7 @@ async function pageAbout() {
   <div class="grid2">
     <section class="card"><h2>What the AI does, and does not do</h2>
       <h3>Does</h3><ul class="plain"><li>Reads what is printed on the page, including unfamiliar layouts, photos and scans.</li><li>Fills in fields the other reader missed, when the page text confirms them.</li></ul>
-      <h3>Does not</h3><ul class="plain"><li>Make the decision. Fixed rules do, so the same invoice always gets the same answer.</li><li>See purchase orders, balances or vendor bank details.</li><li>Approve, reject or pay anything.</li><li>Get trusted blindly: every amount it reports must also appear in the page text, and the totals must add up.</li></ul></section>
+      <h3>Does not</h3><ul class="plain"><li>Make the decision. Fixed rules do, so the same facts always get the same decision.</li><li>See purchase orders, balances or vendor bank details.</li><li>Approve, reject or pay anything.</li><li>Get trusted blindly: every amount it reports must also appear in the page text, and the totals must add up.</li></ul></section>
     <section class="card"><h2>Where it can be wrong, and what happens</h2><ul class="plain"><li><b>Blurry or handwritten pages.</b> The numbers can't be confirmed, so the invoice is held for a person.</li><li><b>The AI is down or busy.</b> The rule reader carries on alone (see the status light, top right).</li><li><b>Two readers disagree.</b> Held for review, never guessed.</li><li><b>A rule is too strict for a real vendor.</b> Tolerances are editable in Rules.</li><li><b>A new kind of document.</b> Anything that isn't clearly a vendor invoice is held with a reason.</li></ul></section>
   </div>
   <section class="card" aria-labelledby="as-h"><h2 id="as-h">What we assumed</h2><p class="muted">Where the brief left something open, this is the call we made. Change a tolerance and the behaviour changes.</p>

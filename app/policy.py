@@ -133,7 +133,7 @@ def evaluate(ex, ref, sha=None, overrides=None):
         _early_payment(ex, r)
         _buyer(ex, r, pol)
         vendor = _vendor(ex, ref, r, ov)
-        _bank(ex, r, vendor, bool(ov.get("bank_verified")))
+        _bank(ex, r, vendor, bool(ov.get("bank_verified")), ref)
         _duplicate(ex, ref, r, vendor, pretax, tol, sha, ov)
         po, alloc = _po(ex, ref, r, vendor, pretax, tol, ov)
         _price(ex, r, po, alloc, price_tol, price_pct)
@@ -360,7 +360,7 @@ def _po_owner_hint(ex, ref, r):
         r.fail("PO_VENDOR_MISMATCH", "PO owner", f"{po['po_number']} belongs to {po['vendor_id']}, not to the invoicing party.", stop=False)
 
 
-def _bank(ex, r, v, ov_bank=False):
+def _bank(ex, r, v, ov_bank=False, ref=None):
     printed = re.sub(r"\D", "", ex.get("bank_account") or "")
     master = re.sub(r"\D", "", v["bank"]["account_no"])
     if printed != master and not ov_bank:
@@ -374,9 +374,14 @@ def _bank(ex, r, v, ov_bank=False):
     elif printed != master and ov_bank:
         r.flag("BANK_VERIFIED_BY_REVIEWER", "bank details", f"New account ending {printed[-4:]} confirmed by call-back (reviewer).")
     elif printed != master:
+        owner = next((x for x in (ref.vendors() if ref else []) if x["vendor_id"] != v["vendor_id"]
+                      and re.sub(r"\D", "", (x.get("bank") or {}).get("account_no", "")) == printed), None)
+        if owner:
+            r.flag("BANK_ACCOUNT_BELONGS_TO_OTHER_VENDOR", "bank details", f"The printed account is the one on file for {owner['name']}. Paying it would send {v['name']}'s money to a different vendor.")
         r.fail("BANK_DETAILS_CHANGED", "bank details",
                f"Printed account ending {printed[-4:]} differs from master ending {master[-4:]}."
-               + (" The invoice also says the account has changed." if ex.get("bank_change_notice") else ""))
+               + (" The invoice also says the account has changed." if ex.get("bank_change_notice") else "")
+               + (f" That account is on file for {owner['name']}." if owner else ""))
     else:
         r.ok("bank details", f"Account ending {master[-4:]} matches the vendor master.")
 
@@ -408,6 +413,18 @@ def lookalike_core(n):
     return core if len(core) >= 3 else None
 
 
+def within_one_edit(a, b):
+    """True when two strings differ by exactly one typo: a changed, added or dropped character, or two neighbours swapped."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        d = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
+    a, b = (a, b) if len(a) < len(b) else (b, a)
+    i = next((i for i in range(len(a)) if a[i] != b[i]), len(a))
+    return a[i:] == b[i + 1:]
+
+
 def _duplicate(ex, ref, r, v, pretax, tol, sha, ov):
     if sha and ref.hash_seen(sha):
         r.fail("DUPLICATE_FILE_HASH", "duplicate check", "This exact file was already processed.")
@@ -427,6 +444,12 @@ def _duplicate(ex, ref, r, v, pretax, tol, sha, ov):
                 r.facts["detail"] = f"{x['norm_number']} for {money(D(x['pretax']))}"
                 r.fail("POSSIBLE_DUPLICATE_NUMBER", "duplicate check",
                        f"Invoice number {ex['invoice_number']} looks like {x['norm_number']}, already cleared for the same amount ({money(D(x['pretax']))} pre-tax). A resend with a reformatted number is a classic double payment.")
+    n_now = norm_number(ex["invoice_number"])
+    if pretax is not None and len(n_now) >= 5 and not ov.get("not_duplicate"):
+        for x in ref.ledger_for_vendor(v["vendor_id"]):
+            if within_one_edit(n_now, x["norm_number"]) and abs(D(x["pretax"]) - pretax) <= tol:
+                r.flag("NEAR_DUPLICATE_NUMBER", "duplicate check", f"Invoice number {ex['invoice_number']} is one typo away from {x['norm_number']}, cleared for the same amount ({money(D(x['pretax']))} pre-tax). Worth a look; not held.")
+                break
     r.ok("duplicate check", "No earlier invoice with this vendor and number.")
 
 
@@ -477,6 +500,8 @@ def _po(ex, ref, r, v, pretax, tol, ov):
     if po["currency"] != ex["currency"]:
         r.facts.update(inv_cur=ex["currency"], po_cur=po["currency"])
         r.fail("CURRENCY_MISMATCH", "PO match", f"Invoice is in {ex['currency']} but {num} is in {po['currency']}.")
+    if po.get("issued") and ex.get("invoice_date") and ex["invoice_date"] < po["issued"]:
+        r.flag("INVOICE_BEFORE_PO", "PO match", f"Invoice is dated {ex['invoice_date']}, before {num} was issued on {po['issued']}. The work may have been bought first and the PO raised afterwards.")
     lines = po["lines"]
     if ov.get("line_no"):
         alloc = [dict(line_no=int(ov["line_no"]), pretax=pretax, invoice_lines=inv_lines)]

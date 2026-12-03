@@ -13,7 +13,7 @@ On the home page, press **Run it** on each starter in order:
 3. An invoice with new bank details is held until someone calls the vendor on a number you already have.
 
 ## How it decides
-AI reads; fixed rules decide. The same invoice always gets the same answer.
+AI reads; fixed rules decide. The same facts always get the same decision (the AI reading a blurry scan can vary; the rules never do).
 
 1. **Read.** Embedded text where it exists, OCR where it does not (Tesseract; Apple Vision on a Mac), plus a second reader (Gemini) on the page images.
 2. **Cross-check.** Every amount the AI reports must also appear in the page text, and the totals must add up. If the two readers disagree and both are internally consistent, a person decides.
